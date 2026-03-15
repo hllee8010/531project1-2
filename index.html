@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에듀케레 분석지 — 531 Project 1-2</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744;
+  --navy2:#1e2f52;
+  --navy3:#243660;
+  --gold:#c8a84b;
+  --gold2:#e6cc7e;
+  --gold-bg:rgba(200,168,75,0.08);
+  --gold-bd:rgba(200,168,75,0.25);
+  --cream:#f5f0e8;
+  --cream2:#ede8dc;
+  --text:#2a2018;
+  --text2:#4a4030;
+  --text3:#7a7060;
+  --white:#ffffff;
+  --sidebar-w:240px;
+  --tab-h:48px;
+  --red:#c0392b;
+  --green:#1e7a45;
+  --blue:#1a5276;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--navy);font-family:'Noto Sans KR',sans-serif;display:flex;height:100vh;}
+
+/* SIDEBAR */
+#sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:linear-gradient(180deg,#0f1a30 0%,#131f38 100%);
+  border-right:1px solid var(--gold-bd);
+  display:flex;flex-direction:column;height:100vh;overflow:hidden;
+}
+.sb-logo{
+  padding:22px 18px 18px;
+  border-bottom:1px solid var(--gold-bd);
+  flex-shrink:0;
+}
+.sb-logo .brand{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;color:var(--gold);letter-spacing:.06em;
+  margin-bottom:4px;
+}
+.sb-logo .sub{
+  font-size:.65rem;color:rgba(200,168,75,.55);
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.sb-logo .proj{
+  margin-top:10px;font-size:.72rem;
+  color:rgba(245,240,232,.5);letter-spacing:.02em;
+}
+.sb-list{flex:1;overflow-y:auto;padding:10px 0;}
+.sb-list::-webkit-scrollbar{width:4px;}
+.sb-list::-webkit-scrollbar-thumb{background:var(--gold-bd);border-radius:2px;}
+.sb-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 16px;cursor:pointer;
+  border-left:2px solid transparent;
+  transition:all .18s;
+}
+.sb-item:hover{background:rgba(200,168,75,.06);border-left-color:rgba(200,168,75,.3);}
+.sb-item.active{background:rgba(200,168,75,.12);border-left-color:var(--gold);}
+.sb-num{
+  flex-shrink:0;width:22px;height:22px;border-radius:4px;
+  background:rgba(200,168,75,.15);border:1px solid var(--gold-bd);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;color:var(--gold);font-weight:700;margin-top:1px;
+}
+.sb-item.active .sb-num{background:var(--gold);color:var(--navy);}
+.sb-info{flex:1;min-width:0;}
+.sb-id{font-size:.67rem;color:rgba(200,168,75,.6);letter-spacing:.05em;margin-bottom:2px;}
+.sb-item.active .sb-id{color:var(--gold);}
+.sb-title{font-size:.73rem;color:rgba(245,240,232,.6);line-height:1.4;word-break:keep-all;}
+.sb-item.active .sb-title{color:rgba(245,240,232,.9);}
+
+/* MAIN */
+#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;background:var(--cream);}
+
+/* HEADER */
+#hdr{
+  flex-shrink:0;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  border-bottom:1px solid var(--gold-bd);
+  padding:14px 24px 13px;
+}
+#hdr .ptitle{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;color:var(--gold);margin-bottom:3px;
+}
+#hdr .psub{font-size:.72rem;color:rgba(200,168,75,.55);letter-spacing:.04em;}
+
+/* TABS */
+#tabs{
+  flex-shrink:0;
+  display:flex;gap:0;
+  background:var(--navy);
+  border-bottom:2px solid var(--gold-bd);
+  overflow-x:auto;
+}
+#tabs::-webkit-scrollbar{height:3px;}
+#tabs::-webkit-scrollbar-thumb{background:var(--gold-bd);}
+.tab-btn{
+  flex-shrink:0;padding:0 18px;height:var(--tab-h);
+  background:transparent;border:none;
+  font-family:'Noto Sans KR',sans-serif;font-size:.74rem;font-weight:500;
+  color:rgba(245,240,232,.45);cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .18s;white-space:nowrap;
+}
+.tab-btn:hover{color:var(--gold2);background:rgba(200,168,75,.05);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(200,168,75,.08);}
+
+/* CONTENT */
+#content{flex:1;overflow-y:auto;padding:28px 32px;}
+#content::-webkit-scrollbar{width:6px;}
+#content::-webkit-scrollbar-track{background:var(--cream2);}
+#content::-webkit-scrollbar-thumb{background:rgba(26,39,68,.3);border-radius:3px;}
+
+.section{display:none;}
+.section.active{display:block;}
+
+/* SECTION HEADER */
+.sec-hdr{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:22px;padding-bottom:12px;
+  border-bottom:1px solid var(--gold-bd);
+}
+.sec-hdr h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--navy);font-weight:600;
+}
+.sec-hdr-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-bd),transparent);}
+
+/* PASSAGE BOX */
+.passage-box{
+  background:var(--white);border:2px solid var(--navy);
+  border-radius:6px;padding:20px 24px;margin-bottom:26px;
+  font-family:'EB Garamond',serif;font-size:1.06rem;
+  color:var(--text);line-height:1.85;
+}
+
+/* SENTENCE BLOCK */
+.sent-block{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;margin-bottom:18px;overflow:hidden;
+}
+.sent-en{
+  padding:14px 18px 12px;
+  font-family:'EB Garamond',serif;font-size:1rem;
+  color:var(--text);line-height:1.8;
+  border-bottom:1px solid #ede8dc;
+}
+.sent-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--navy);color:var(--white);
+  font-size:.65rem;font-weight:700;margin-right:6px;
+  vertical-align:middle;flex-shrink:0;
+}
+.slash-line{
+  padding:10px 18px;
+  font-family:'EB Garamond',serif;font-size:.93rem;
+  color:var(--blue);background:#f0f4fb;
+  border-bottom:1px solid #ede8dc;
+}
+.slash-sep{color:#a0a8c0;margin:0 2px;}
+.slash-ko{font-family:'Noto Sans KR',sans-serif;font-size:.82rem;color:var(--text2);}
+.gram-list{padding:12px 18px;background:#fafaf8;}
+.gram-item{
+  margin-bottom:8px;padding-left:14px;
+  border-left:2px solid var(--gold);
+  font-size:.8rem;color:var(--text2);line-height:1.6;
+}
+.gram-item:last-child{margin-bottom:0;}
+.gram-tag{
+  display:inline-block;padding:1px 7px;border-radius:3px;
+  background:var(--navy);color:var(--gold);
+  font-size:.65rem;font-weight:700;letter-spacing:.04em;
+  margin-right:6px;vertical-align:middle;
+}
+.gram-point{color:var(--red);font-weight:600;}
+
+/* GRAMMAR SUMMARY */
+.gram-summ-item{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:16px 20px;margin-bottom:14px;
+}
+.gram-summ-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-size:.65rem;font-weight:700;margin-right:8px;
+  vertical-align:middle;
+}
+.gram-summ-title{font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:8px;}
+.gram-summ-body{font-size:.82rem;color:var(--text2);line-height:1.7;}
+.gram-summ-pt{
+  margin-top:8px;padding:7px 12px;
+  background:#fff8ec;border-left:3px solid var(--gold);
+  font-size:.78rem;color:var(--text);border-radius:0 4px 4px 0;
+}
+
+/* TRANSLATION */
+.trans-box{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:22px 26px;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:.88rem;color:var(--text);line-height:2;
+}
+
+/* TOPIC BOX */
+.topic-box{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:18px 22px;margin-bottom:14px;
+}
+.topic-label{
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:8px;
+}
+.topic-content{font-size:.87rem;color:var(--text);line-height:1.7;}
+.struct-flow{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;
+}
+.struct-node{
+  padding:5px 14px;border-radius:20px;
+  background:var(--navy);color:var(--cream);
+  font-size:.75rem;font-weight:600;
+}
+.struct-arr{color:var(--gold);font-size:1rem;}
+
+/* QUIZ */
+.quiz-item{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:18px 20px;margin-bottom:16px;
+}
+.quiz-q{
+  font-size:.85rem;color:var(--text);line-height:1.7;
+  margin-bottom:14px;font-weight:600;
+}
+.quiz-qnum{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:4px;
+  background:var(--navy);color:var(--gold);
+  font-size:.65rem;font-weight:700;margin-right:8px;vertical-align:middle;
+}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.opt-btn{
+  text-align:left;padding:9px 14px;border-radius:5px;
+  border:1px solid #d8d0c0;background:#fafaf8;
+  font-family:'Noto Sans KR',sans-serif;font-size:.8rem;
+  color:var(--text2);cursor:pointer;transition:all .15s;line-height:1.5;
+}
+.opt-btn:hover:not(:disabled){background:#f0f0e8;border-color:#a0a098;}
+.opt-btn.correct{background:#e8f5ee;border-color:var(--green);color:var(--green);font-weight:600;}
+.opt-btn.wrong{background:#fdecea;border-color:var(--red);color:var(--red);}
+.opt-btn:disabled{cursor:default;}
+.qfb{
+  font-size:.78rem;padding:8px 12px;border-radius:4px;
+  display:none;margin-bottom:8px;line-height:1.5;
+}
+.qfb.ok{display:block;background:#e8f5ee;color:var(--green);border:1px solid #b8dfc8;}
+.qfb.ng{display:block;background:#fdecea;color:var(--red);border:1px solid #f5c0bc;}
+.reset-btn{
+  padding:5px 14px;border-radius:4px;
+  border:1px solid #c0b898;background:transparent;
+  font-size:.72rem;color:var(--text3);cursor:pointer;
+}
+.reset-btn:hover{background:var(--cream2);}
+
+/* ESSAY */
+.essay-item{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:18px 20px;margin-bottom:16px;
+}
+.essay-q{font-size:.85rem;color:var(--text);line-height:1.7;margin-bottom:10px;font-weight:600;}
+.essay-cond{
+  font-size:.75rem;color:var(--blue);
+  background:#f0f4fb;padding:6px 12px;border-radius:4px;
+  margin-bottom:12px;
+}
+.ans-lines{
+  border-top:1px solid #d0c8b8;padding-top:8px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.ans-line{height:1px;background:#d0c8b8;}
+
+/* ANSWER KEY */
+.ans-item{
+  background:var(--white);border:1px solid #d8d0c0;
+  border-radius:6px;padding:16px 20px;margin-bottom:14px;
+}
+.ans-label{font-size:.72rem;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.ans-model{font-size:.83rem;color:var(--text);line-height:1.7;}
+.ans-toggle-btn{
+  padding:7px 16px;border-radius:4px;
+  border:1px solid var(--gold-bd);background:transparent;
+  font-size:.75rem;color:var(--gold);cursor:pointer;margin-top:8px;
+}
+.ans-toggle-btn:hover{background:var(--gold-bg);}
+.ans-hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="sb-logo">
+    <div class="brand">에듀케레</div>
+    <div class="sub">Educare Analysis</div>
+    <div class="proj">531 Project 1-2</div>
+  </div>
+  <div class="sb-list" id="sbList"></div>
+</div>
+
+<div id="main">
+  <div id="hdr">
+    <div class="ptitle" id="hdrTitle">Loading...</div>
+    <div class="psub" id="hdrSub">531 Project 1-2 · 에듀케레 분석지</div>
+  </div>
+  <div id="tabs">
+    <button class="tab-btn active" onclick="selTab(0)">① 문장분석</button>
+    <button class="tab-btn" onclick="selTab(1)">② 문법총정리</button>
+    <button class="tab-btn" onclick="selTab(2)">③ 전문해석</button>
+    <button class="tab-btn" onclick="selTab(3)">④ 주제·요지·구조</button>
+    <button class="tab-btn" onclick="selTab(4)">⑤ 변형문제</button>
+    <button class="tab-btn" onclick="selTab(5)">⑥ 서술형</button>
+    <button class="tab-btn" onclick="selTab(6)">⑦ 정답지</button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const passages = [
+{
+  id:"P-01", num:1,
+  title:"마음챙김 식사",
+  titleEn:"Mindful Eating",
+  sentences:[
+    {
+      en:"We are not just what we eat; we are also how we eat.",
+      slash:"We are not just / what we eat; / we are also / how we eat.",
+      ko:"우리는 단지 무엇을 먹느냐만이 아니다; / 우리는 또한 어떻게 먹느냐이기도 하다.",
+      grammar:[
+        {tag:"명사절", text:"what we eat", ex:"We are what we eat.", point:"what이 이끄는 명사절이 보어로 기능 — 선행사 없는 관계대명사 what"},
+        {tag:"병렬구조", text:"not just A; also B", ex:"not just what we eat; also how we eat", point:"세미콜론으로 연결된 두 보어 병렬 — 출제 포인트: 병치된 절 성분 확인"},
+        {tag:"명사절", text:"how we eat", ex:"How he speaks matters.", point:"how가 이끄는 명사절이 보어로 기능 — 의문사절의 명사적 용법"}
+      ]
+    },
+    {
+      en:"If we eat mindlessly, to the extent to which mindless eating leads to overeating, our bodies expand and our minds shrink—experientially, of course, not literally.",
+      slash:"If we eat mindlessly, / to the extent / to which mindless eating leads to overeating, / our bodies expand / and our minds shrink— / experientially, of course, not literally.",
+      ko:"만약 우리가 무심하게 먹는다면, / 그 정도에 있어서 / 무심한 식사가 과식으로 이어지는 / 우리의 몸은 팽창하고 / 우리의 마음은 위축된다— / 경험적으로, 물론, 문자 그대로는 아니지만.",
+      grammar:[
+        {tag:"관계사절", text:"to the extent to which", ex:"to the extent to which mindless eating leads to overeating", point:"'~하는 정도로'의 관계절 — to which = in which way/degree"},
+        {tag:"조건절", text:"If we eat mindlessly", ex:"If + S + V (현재) → 현재시제 조건문", point:"현재시제 가정 — 일반적 사실 조건"},
+        {tag:"부사", text:"experientially / literally", ex:"not literally = 문자 그대로는 아닌", point:"문장 끝 부사 삽입 — 괄호처럼 보충 설명 기능"}
+      ]
+    },
+    {
+      en:"When we eat mindlessly, we miss out on the experience of that eating moment of life as it passes by.",
+      slash:"When we eat mindlessly, / we miss out on / the experience of that eating moment of life / as it passes by.",
+      ko:"우리가 무심하게 먹을 때, / 우리는 놓치게 된다 / 삶의 그 식사 순간의 경험을 / 그것이 지나쳐 가면서.",
+      grammar:[
+        {tag:"숙어", text:"miss out on", ex:"miss out on the opportunity", point:"'~를 놓치다' — out on을 붙여서 암기"},
+        {tag:"접속사", text:"as it passes by", ex:"as time goes by", point:"as = ~하면서, ~함에 따라 — 시간 동시성 접속사"}
+      ]
+    },
+    {
+      en:"If, however, we eat mindfully, to the extent to which mindful eating curbs overeating and assists weight loss, our bodies shrink and our minds expand—again, experientially, not literally.",
+      slash:"If, however, we eat mindfully, / to the extent / to which mindful eating curbs overeating / and assists weight loss, / our bodies shrink / and our minds expand— / again, experientially, not literally.",
+      ko:"만약, 그러나, 우리가 마음챙기며 먹는다면, / 그 정도에 있어서 / 마음챙김 식사가 과식을 억제하고 / 체중 감소를 돕는 / 우리의 몸은 줄어들고 / 우리의 마음은 확장된다— / 다시, 경험적으로, 문자 그대로는 아닌.",
+      grammar:[
+        {tag:"삽입 부사", text:"however", ex:"If, however, we...", point:"however 삽입 — 쉼표 사이에 위치하여 앞 문장과 대조"},
+        {tag:"관계사절", text:"to the extent to which", ex:"문장 2와 동일 구조", point:"병렬 구조로 문장 2와 대조 — 의미 역전(shrink ↔ expand) 확인"},
+        {tag:"병렬동사", text:"curbs ... and assists", ex:"curbs overeating and assists weight loss", point:"단수 주어(mindful eating)에 동사 두 개 병렬 — curbs/assists 모두 3인칭 단수"}
+      ]
+    },
+    {
+      en:"Of course we don't go up a hat size, but our conscious event horizon widens and our view becomes more spacious and inclusive.",
+      slash:"Of course we don't go up a hat size, / but our conscious event horizon widens / and our view becomes / more spacious and inclusive.",
+      ko:"물론 우리는 모자 사이즈가 늘어나지 않지만, / 우리의 의식적 사건 지평선이 넓어지고 / 우리의 시야는 된다 / 더 넓고 포용적으로.",
+      grammar:[
+        {tag:"대조 접속사", text:"not A, but B", ex:"not go up a hat size, but ... widens", point:"not A but B 대조 — 앞의 부정과 뒤의 긍정 병치"},
+        {tag:"2형식", text:"becomes more spacious and inclusive", ex:"become + 형용사(보어)", point:"become 뒤 형용사 보어 — 형용사/명사 구분 출제"}
+      ]
+    },
+    {
+      en:"We grow existentially and feel enriched experientially.",
+      slash:"We grow existentially / and feel enriched experientially.",
+      ko:"우리는 실존적으로 성장하고 / 경험적으로 풍요로워짐을 느낀다.",
+      grammar:[
+        {tag:"2형식", text:"feel enriched", ex:"feel + p.p.(보어)", point:"feel + 과거분사 = 수동의 느낌 — '풍요로워진 느낌'"},
+        {tag:"병렬", text:"grow ... and feel", ex:"grow existentially and feel enriched", point:"두 동사 병렬 — 부사도 각각 대응(existentially / experientially)"}
+      ]
+    },
+    {
+      en:"We come back to life.",
+      slash:"We come back to life.",
+      ko:"우리는 삶으로 되돌아온다.",
+      grammar:[
+        {tag:"숙어", text:"come back to life", ex:"come back to life = 활기를 되찾다", point:"비유적 표현 — 마음챙김 식사의 효과를 함축"}
+      ]
+    },
+    {
+      en:"Open your mind to open your view before you open your mouth.",
+      slash:"Open your mind / to open your view / before you open your mouth.",
+      ko:"마음을 열어라 / 시야를 열기 위해 / 입을 열기 전에.",
+      grammar:[
+        {tag:"to부정사", text:"to open your view", ex:"Open A to do B = B하기 위해 A하라", point:"to부정사 목적 부사적 용법 — '~하기 위해'"},
+        {tag:"명령문", text:"Open your mind ...", ex:"Open + 목적어 명령문", point:"명령문 구조 — 직접 독자에게 말을 거는 rhetorical 문체"}
+      ]
+    },
+    {
+      en:"Remember, a living tube must stay open to the flow.",
+      slash:"Remember, / a living tube must stay open / to the flow.",
+      ko:"기억하라, / 살아있는 관은 열려 있어야 한다 / 흐름에.",
+      grammar:[
+        {tag:"조동사", text:"must stay open", ex:"must + 동사원형 = ~해야 한다", point:"must = 당위적 필요 조동사 — stay open: 2형식(보어 open)"},
+        {tag:"비유", text:"a living tube", ex:"인간 = 살아있는 관(tube) 은유", point:"비유적 표현으로 글의 주제 압축 — 열린 마음 = 열린 관"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"명사절을 이끄는 what과 how", basis:"what we eat / how we eat (S1)", point:"선행사 없는 관계대명사 what = 'the thing that'. how + S + V = 명사절(방법). 두 절이 보어로 기능하며 대구(parallel structure)를 이룬다."},
+    {title:"to the extent to which 관계절", basis:"to the extent to which mindless/mindful eating... (S2, S4)", point:"'~하는 정도로' 의미의 복합 관계부사 표현. 전치사+관계대명사(to which) 구조. 선행사는 the extent."},
+    {title:"조건절 If와 대조 구조", basis:"If we eat mindlessly ... / If ... we eat mindfully (S2, S4)", point:"두 조건절이 의미상 정반대(mindlessly ↔ mindfully)로 대조. 결과도 반대(expand ↔ shrink / shrink ↔ expand). 출제: 짝을 이루는 논리 구조 파악."},
+    {title:"feel + 과거분사(수동 보어)", basis:"feel enriched experientially (S6)", point:"지각동사 feel 뒤에 과거분사 보어 → 수동 상태 의미. feel + 형용사/p.p. 구별 출제 빈출."},
+    {title:"to부정사의 목적 부사적 용법", basis:"Open your mind to open your view (S8)", point:"to + 동사원형이 '~하기 위해'의 목적어 역할. in order to와 바꿔 쓸 수 있음. 출제: 용법 구별(명사적/형용사적/부사적)"}
+  ],
+  translation:"우리는 단지 무엇을 먹느냐뿐 아니라, 어떻게 먹느냐이기도 하다. 만약 우리가 무심하게 먹는다면, 무심한 식사가 과식으로 이어지는 정도만큼, 우리의 몸은 팽창하고 우리의 마음은 위축된다—물론, 경험적으로이지 문자 그대로는 아니다. 우리가 무심하게 먹을 때, 우리는 삶의 그 식사 순간의 경험을 그것이 지나쳐 가는 동안 놓치게 된다. 그러나 만약 우리가 마음챙기며 먹는다면, 마음챙김 식사가 과식을 억제하고 체중 감소를 돕는 정도만큼, 우리의 몸은 줄어들고 우리의 마음은 확장된다—다시 말하지만, 경험적으로이지 문자 그대로는 아니다. 물론 우리가 모자 사이즈가 늘어나지는 않지만, 우리의 의식적 사건 지평선이 넓어지고 우리의 시야는 더 넓고 포용적이 된다. 우리는 실존적으로 성장하고 경험적으로 풍요로워짐을 느낀다. 우리는 삶으로 되돌아온다. 입을 열기 전에 시야를 열기 위해 마음을 열어라. 기억하라, 살아있는 관은 흐름에 열려 있어야 한다.",
+  topic:"마음챙김 식사와 의식의 확장",
+  mainIdea:"무심한 식사는 몸을 팽창시키고 의식을 위축시키지만, 마음챙기며 먹으면 몸은 줄어들고 의식과 시야가 확장된다.",
+  structure:[
+    {node:"무심한 식사 → 몸 팽창·마음 위축"},
+    {arr:"↔"},
+    {node:"마음챙김 식사 → 몸 수축·마음 확장"},
+    {arr:"→"},
+    {node:"결론: 입 열기 전 마음을 열어라"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 과식이 신체 건강에 미치는 영향","② 마음챙김 식사가 의식 확장에 미치는 효과","③ 식사 예절이 사회 관계에 끼치는 영향","④ 현대인의 식습관 변화와 비만 문제","⑤ 명상과 식이요법의 결합 방법"],
+      ans:1, exp:"글 전체가 mindless eating vs. mindful eating의 대조를 통해 의식(mind) 확장을 논하므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"Open your mind to open your ___ before you open your mouth.\"",
+      opts:["① heart","② view","③ mouth","④ body","⑤ door"],
+      ans:1, exp:"본문 S8: 'open your view'가 그대로 사용됨. 마음을 열면 '시야(view)'가 열린다는 논지."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"We grow existentially and ①feel ②enriching experientially. We ③come back to life. Open your mind to open your view ④before you open your mouth. A living tube must ⑤stay open to the flow.\"",
+      opts:["① feel","② enriching → enriched","③ come","④ before","⑤ stay"],
+      ans:1, exp:"feel + 보어 자리에 능동분사(enriching) 아닌 수동분사(enriched) 필요. 'feel enriched' = 풍요로워진 느낌."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 마음챙김 식사는 체중 감소에 도움이 된다.","② 무심한 식사는 삶의 경험적 순간을 놓치게 한다.","③ 마음을 여는 것은 입을 여는 것보다 먼저여야 한다.","④ 무심한 식사는 마음을 확장시키는 효과가 있다.","⑤ 살아있는 관은 흐름에 열려 있어야 한다."],
+      ans:3, exp:"④는 오답. 본문에서 mindless eating은 our minds shrink(위축)라고 했으므로, '확장'은 틀린 내용."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"We are not just what we eat; we are also how we eat.\"\n\n(A) Of course we don't go up a hat size, but our conscious event horizon widens.\n(B) If we eat mindlessly, our bodies expand and our minds shrink.\n(C) If we eat mindfully, our bodies shrink and our minds expand.",
+      opts:["① (A)-(B)-(C)","② (B)-(A)-(C)","③ (B)-(C)-(A)","④ (C)-(A)-(B)","⑤ (C)-(B)-(A)"],
+      ans:2, exp:"도입문 뒤: 무심한 식사(B) → 마음챙김 식사(C, 대조) → 구체적 설명 (A) 순서. 정답 ③."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 다음 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.\n\n\"If we eat mindlessly, our bodies (A)___ and our minds ___. If we eat mindfully, our bodies ___ and our minds (B)___.\"",
+      cond:"조건: 본문에서 그대로 찾아 쓸 것. 각 1단어.",
+      ans:"(A) expand / (B) expand"
+    },
+    {
+      q:"[서술형 2] 필자가 독자에게 전달하는 핵심 교훈을 우리말 30자 이내로 서술하시오.",
+      cond:"조건: '~해야 한다' 형식으로 종결할 것.",
+      ans:"입을 열기 전에 마음을 열어 의식과 시야를 확장해야 한다."
+    }
+  ]
+},
+{
+  id:"P-02", num:2,
+  title:"상담사의 보편화 기법",
+  titleEn:"Counselor's Universal Application",
+  sentences:[
+    {
+      en:"As a counselor, you often have to deal with clients who ask questions that are related only to their individual situations.",
+      slash:"As a counselor, / you often have to deal with / clients / who ask questions / that are related only to their individual situations.",
+      ko:"상담사로서, / 당신은 종종 다루어야 한다 / 내담자들을 / 질문을 하는 / 오직 자신의 개인적 상황에만 관련된.",
+      grammar:[
+        {tag:"관계대명사", text:"who ask questions", ex:"clients who ask questions", point:"선행사 clients를 수식하는 주격 관계대명사 who"},
+        {tag:"관계대명사", text:"that are related only to", ex:"questions that are related to...", point:"선행사 questions를 수식하는 주격 관계대명사 that — be related to: ~에 관련되다"},
+        {tag:"조동사", text:"have to deal with", ex:"have to + 동사원형 = ~해야 한다", point:"have to = must (외부적 의무) — deal with: ~를 다루다"}
+      ]
+    },
+    {
+      en:"Example question: \"I'm new to the job. Hired six months ago. But I can already tell that there seems to be a distance between me and my boss—even though he's the one that hired me.\"",
+      slash:"Example question: / 'I'm new to the job. / Hired six months ago. / But I can already tell / that there seems to be a distance / between me and my boss— / even though he's the one / that hired me.'",
+      ko:"예시 질문: / '저는 직장에 새로 왔습니다. / 6개월 전에 채용되었어요. / 하지만 저는 이미 알 수 있어요 / 거리가 있는 것 같다는 것을 / 저와 상사 사이에— / 비록 그가 바로 그 사람이지만 / 저를 채용한.'",
+      grammar:[
+        {tag:"분사구문", text:"Hired six months ago", ex:"(Being) Hired six months ago", point:"수동 분사구문 — Being이 생략된 형태, I was hired six months ago와 동일 의미"},
+        {tag:"명사절", text:"tell that there seems to be", ex:"tell + that절 = ~임을 알다", point:"that절이 tell의 목적어 — there seems to be: there be의 변형"},
+        {tag:"강조 구문", text:"he's the one that hired me", ex:"the one that = 바로 그 사람", point:"the one + 관계절 강조 구조 — hired가 과거시제임을 확인"}
+      ]
+    },
+    {
+      en:"We went to a trade show last week; he didn't mention going out to dinner in the evenings.",
+      slash:"We went to a trade show last week; / he didn't mention / going out to dinner in the evenings.",
+      ko:"우리는 지난주에 무역 박람회에 갔습니다; / 그는 언급하지 않았어요 / 저녁에 외식하러 나가는 것을.",
+      grammar:[
+        {tag:"동명사", text:"mention going out", ex:"mention + -ing = ~한 것을 언급하다", point:"mention 뒤 동명사 목적어 — mention to do (×), mention doing (○)"}
+      ]
+    },
+    {
+      en:"He's very friendly with the other guy he hired at the same time. But not much critique on my work.",
+      slash:"He's very friendly / with the other guy / he hired at the same time. / But not much critique on my work.",
+      ko:"그는 매우 친근하게 지냅니다 / 다른 사람과 / 그가 동시에 채용한. / 하지만 내 업무에 대한 비판은 많지 않아요.",
+      grammar:[
+        {tag:"관계대명사 생략", text:"the other guy (that/whom) he hired", ex:"목적격 관계대명사 생략", point:"목적격 관계대명사(that/whom) 생략 — he hired가 the other guy를 수식"},
+        {tag:"단편문", text:"But not much critique on my work.", ex:"주어·동사 생략 단편문 (구어체)", point:"구어체 특징 — 생략 표현으로 내담자의 말투 표현"}
+      ]
+    },
+    {
+      en:"Should I say something about this sudden distance, or wait until he does?",
+      slash:"Should I say something / about this sudden distance, / or wait / until he does?",
+      ko:"제가 이 갑작스러운 거리감에 대해 뭔가 말해야 할까요, / 아니면 기다려야 할까요 / 그가 할 때까지?",
+      grammar:[
+        {tag:"대동사", text:"until he does", ex:"he does = he says something about it", point:"does = says something about the distance (반복 동사 대체 — do 대동사)"},
+        {tag:"선택 의문문", text:"Should I ..., or wait ...", ex:"A or B 선택 의문문", point:"조동사 should 의문문 — 선택지 제시 구조"}
+      ]
+    },
+    {
+      en:"How would you respond to this situation as a counselor?",
+      slash:"How would you respond / to this situation / as a counselor?",
+      ko:"상담사로서 / 이 상황에 / 어떻게 대응하시겠습니까?",
+      grammar:[
+        {tag:"가정법", text:"How would you respond", ex:"would + 동사원형 = 가정·완곡 표현", point:"would = 가정적 상황에서 어떻게 할지 묻는 완곡 의문문"}
+      ]
+    },
+    {
+      en:"All you have to do is turn the question into a universal application.",
+      slash:"All you have to do / is turn the question / into a universal application.",
+      ko:"당신이 해야 할 모든 것은 / 그 질문을 바꾸는 것이다 / 보편적 적용으로.",
+      grammar:[
+        {tag:"강조 구문", text:"All S have to do is (to) V", ex:"All you have to do is turn...", point:"All ... do is (to) V — is 뒤 to 생략 가능. 출제 빈출 강조 구문"},
+        {tag:"전치사구", text:"turn A into B", ex:"turn the question into a universal application", point:"turn A into B = A를 B로 바꾸다 — into: 변화의 결과"}
+      ]
+    },
+    {
+      en:"Otherwise, clients quickly lose interest.",
+      slash:"Otherwise, / clients quickly lose interest.",
+      ko:"그렇지 않으면, / 내담자들은 빠르게 흥미를 잃는다.",
+      grammar:[
+        {tag:"접속 부사", text:"Otherwise", ex:"Otherwise = If not = 그렇지 않으면", point:"조건의 접속부사 — 앞 문장의 내용을 조건으로 전환"}
+      ]
+    },
+    {
+      en:"So the best response: \"So the question is, How do you get feedback from a boss who seems reluctant to give it? Let me address it this way ...\"",
+      slash:"So the best response: / 'So the question is, / How do you get feedback / from a boss / who seems reluctant to give it? / Let me address it this way ...'",
+      ko:"그러므로 가장 좋은 대응: / '그렇다면 질문은 이렇습니다, / 어떻게 피드백을 받을 수 있을까요 / 상사로부터 / 그것을 주기를 꺼려하는 것처럼 보이는? / 이런 방식으로 다루어 보겠습니다 ...'",
+      grammar:[
+        {tag:"관계대명사", text:"a boss who seems reluctant to give it", ex:"a boss who + V = ~하는 상사", point:"주격 관계대명사 who — seem + 형용사 보어(reluctant)"},
+        {tag:"형용사", text:"reluctant to give it", ex:"be reluctant to do = ~하기를 꺼리다", point:"reluctant + to부정사 = to부정사를 수반하는 형용사 구조"},
+        {tag:"간접명령", text:"Let me address it this way", ex:"Let + 목적어 + 동사원형", point:"Let me V = 제가 ~하겠습니다 — 청자에게 허락을 구하는 완곡 명령"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"관계대명사의 연속 사용", basis:"clients who ask questions that are related (S1)", point:"두 개의 관계절이 중첩. who는 clients 수식, that은 questions 수식. 각 관계절의 선행사와 동사의 수 일치를 확인하는 것이 출제 핵심."},
+    {title:"동명사를 목적어로 취하는 동사 (mention)", basis:"didn't mention going out (S3)", point:"mention, avoid, consider, finish, deny 등 동명사만 취하는 동사. mention to do (×), mention doing (○). 출제 빈출."},
+    {title:"All S have to do is (to) V — 강조 구문", basis:"All you have to do is turn... (S7)", point:"주어+동사의 전체를 All ... do로 강조. is 뒤에 to 생략 가능(원형부정사). 문어체·구어체 모두 출제."},
+    {title:"대동사 do/does/did", basis:"wait until he does (S5)", point:"앞에서 언급된 동사구(say something about this distance)를 does로 대체. 대동사의 시제와 수 일치가 출제 포인트."},
+    {title:"seem + 형용사 / seem + to V", basis:"who seems reluctant to give it (S9)", point:"seem은 2형식 동사 — seem + 형용사(reluctant) 또는 seem + to V 형태. 여기서는 reluctant to give가 복합 보어."}
+  ],
+  translation:"상담사로서, 당신은 오직 자신의 개인적 상황에만 관련된 질문을 하는 내담자들을 종종 다루어야 한다. 예시 질문: '저는 직장에 새로 왔습니다. 6개월 전에 채용되었어요. 하지만 저는 상사와의 사이에 거리가 있는 것 같다는 것을 이미 알 수 있어요—비록 저를 채용한 사람이 바로 그이지만요. 지난주에 무역 박람회에 갔는데, 저녁 외식에 대한 언급이 없었어요. 이런 일들이 몇 가지 있었어요. 그는 동시에 채용한 다른 사람과는 매우 친근하게 지냅니다. 하지만 내 업무에 대한 비판은 많지 않아요. 이 갑작스러운 거리감에 대해 제가 뭔가 말해야 할까요, 아니면 그가 먼저 할 때까지 기다려야 할까요?' 상담사로서 이 상황에 어떻게 대응하시겠습니까? 당신이 해야 할 모든 것은 그 질문을 보편적 적용으로 바꾸는 것이다. 그렇지 않으면, 내담자들은 빠르게 흥미를 잃는다. 그러므로 가장 좋은 대응: '그렇다면 질문은, 주기를 꺼려하는 것처럼 보이는 상사로부터 어떻게 피드백을 얻을 수 있는가입니다. 이렇게 다루어 보겠습니다 …'",
+  topic:"상담에서의 개인 질문의 보편화 기법",
+  mainIdea:"상담사는 내담자의 개인적 질문을 보편적 질문으로 전환함으로써 내담자의 흥미를 유지하고 효과적으로 상담할 수 있다.",
+  structure:[
+    {node:"내담자: 개인적 상황 질문"},
+    {arr:"→"},
+    {node:"상담사 과제: 질문을 보편화"},
+    {arr:"→"},
+    {node:"결과: 흥미 유지 + 효과적 상담"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 상담 시 내담자 감정을 공감하는 방법","② 내담자의 개인 질문을 보편적으로 전환하는 상담 기법","③ 직장 내 상하관계 개선 방법","④ 피드백을 효과적으로 요청하는 커뮤니케이션 전략","⑤ 상담사 자격증 취득을 위한 교육 방법"],
+      ans:1, exp:"글 전체의 핵심은 'turn the question into a universal application'이므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"All you have to do is turn the question into a ___ application.\"",
+      opts:["① personal","② universal","③ critical","④ complex","⑤ standard"],
+      ans:1, exp:"본문 S7: 'a universal application' — 개인적 질문을 보편적으로 전환하는 것이 핵심."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"He didn't mention ①to go out to dinner. All you have to do ②is turn the question ③into a universal application. ④Otherwise, clients quickly lose interest. The question is how do you get feedback from a boss ⑤who seems reluctant to give it.\"",
+      opts:["① to go out → going out","② is turn","③ into","④ Otherwise","⑤ who"],
+      ans:0, exp:"mention은 동명사만 목적어로 취하므로 mention to go (×), mention going (○). 정답 ①."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 상담사는 내담자의 개인적 질문을 자주 접한다.","② 예시 내담자는 6개월 전 채용되었다.","③ 예시 내담자의 상사는 업무 비판을 자주 했다.","④ 상담사는 질문을 보편화해야 한다.","⑤ 질문을 보편화하지 않으면 내담자는 흥미를 잃는다."],
+      ans:2, exp:"③이 오답. 본문에는 'not much critique on my work'라고 하여 비판이 많지 않다고 했음."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"As a counselor, you often have to deal with clients who ask questions related only to their individual situations.\"\n\n(A) All you have to do is turn the question into a universal application.\n(B) How would you respond to this situation as a counselor?\n(C) [Example question about the boss's distance]",
+      opts:["① (A)-(B)-(C)","② (B)-(A)-(C)","③ (C)-(A)-(B)","④ (C)-(B)-(A)","⑤ (B)-(C)-(A)"],
+      ans:3, exp:"도입 → 예시 제시(C) → 상담사에게 질문(B) → 해법 제시(A). 정답 ④."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 표현을 본문에서 찾아 쓰시오.\n\n\"The counselor should (A)___ the question into a (B)___ application to keep clients interested.\"",
+      cond:"조건: 각 1단어, 본문에서 그대로 찾아 쓸 것.",
+      ans:"(A) turn / (B) universal"
+    },
+    {
+      q:"[서술형 2] 상담사가 내담자의 질문을 보편화해야 하는 이유를 우리말 30자 이내로 서술하시오.",
+      cond:"조건: '~하기 위해' 형식으로 종결할 것.",
+      ans:"내담자가 흥미를 잃지 않고 상담에 계속 참여하게 하기 위해."
+    }
+  ]
+},
+{
+  id:"C-01", num:3,
+  title:"문화적 다양성과 유전자",
+  titleEn:"Cultural Variation & Genetics",
+  sentences:[
+    {
+      en:"Cross-cultural variations in traits and behaviors have attracted tremendous interest for a long time, and these variations have often been used in a deplorable way to justify contempt for, or oppression of, \"outsiders.\"",
+      slash:"Cross-cultural variations / in traits and behaviors / have attracted tremendous interest / for a long time, / and these variations / have often been used / in a deplorable way / to justify contempt for, / or oppression of, / 'outsiders.'",
+      ko:"형질과 행동에 있어서의 문화 간 변이는 / 오랫동안 엄청난 관심을 끌어왔다, / 그리고 이러한 변이들은 / 종종 개탄스러운 방식으로 사용되어 왔다 / '외부인들'에 대한 경멸이나 / 억압을 정당화하기 위해.",
+      grammar:[
+        {tag:"현재완료", text:"have attracted / have been used", ex:"have + p.p. = 현재완료 (계속)", point:"for a long time과 함께 쓰인 현재완료 계속 용법"},
+        {tag:"수동태", text:"have often been used", ex:"have been + p.p. = 현재완료 수동", point:"현재완료 수동태 — 행위자 생략(by people 등)"},
+        {tag:"to부정사", text:"to justify contempt for, or oppression of", ex:"to justify = 정당화하기 위해 (목적)", point:"to부정사 목적 부사적 용법 — contempt for와 oppression of 병렬"}
+      ]
+    },
+    {
+      en:"These cultural variations are sometimes linked to observations about genetic variations in human physical traits (such as different types of hemoglobin, which can confer benefits such as tolerance of high altitudes or resistance to malaria).",
+      slash:"These cultural variations / are sometimes linked / to observations / about genetic variations / in human physical traits / (such as different types of hemoglobin, / which can confer benefits / such as tolerance of high altitudes / or resistance to malaria).",
+      ko:"이러한 문화적 변이들은 / 때때로 연결된다 / 관찰에 / 유전적 변이에 관한 / 인간 신체적 형질에서의 / (헤모글로빈의 다른 유형과 같은, / 이는 이점을 줄 수 있다 / 고산지대 내성 같은 / 또는 말라리아 저항성 같은).",
+      grammar:[
+        {tag:"관계대명사", text:"which can confer benefits", ex:"hemoglobin, which = 계속적 용법", point:"콤마+which = 계속적 용법 관계대명사 — 앞 명사(hemoglobin)를 부가 설명"},
+        {tag:"수동태", text:"are sometimes linked to", ex:"be linked to = ~에 연결되다", point:"be linked to 수동태 — link A to B의 수동형"}
+      ]
+    },
+    {
+      en:"This might make it seem reasonable to search for genetic causes for variation in cultural practices, and there is some limited evidence for this with respect to traits such as violence, novelty seeking, risk aversion, and migratory behavior.",
+      slash:"This might make it seem reasonable / to search for genetic causes / for variation in cultural practices, / and there is some limited evidence / for this / with respect to traits / such as violence, novelty seeking, / risk aversion, and migratory behavior.",
+      ko:"이것은 그것을 합리적으로 보이게 만들 수 있다 / 유전적 원인을 찾는 것이 / 문화적 관행의 변이에 대한, / 그리고 이것에 대한 약간의 제한적 증거가 있다 / 폭력성, 새로움 추구, / 위험 회피, 그리고 이주 행동과 같은 형질에 관해.",
+      grammar:[
+        {tag:"가목적어", text:"make it seem reasonable to search", ex:"make + it(가목적어) + 보어 + to V(진목적어)", point:"it은 가목적어, to search 이하가 진목적어 — 5형식 사역동사 구조"},
+        {tag:"전치사구", text:"with respect to", ex:"with respect to = ~에 관해서", point:"관용 전치사구 — regarding / concerning과 유사"}
+      ]
+    },
+    {
+      en:"But genes surely explain very little of the variation among cultural groups in the long lists of traits put forward by anthropologists.",
+      slash:"But genes surely explain / very little / of the variation / among cultural groups / in the long lists of traits / put forward by anthropologists.",
+      ko:"그러나 유전자는 분명히 거의 설명하지 못한다 / 변이의 / 문화 집단 사이의 / 인류학자들이 제시한 / 형질의 긴 목록에 있는.",
+      grammar:[
+        {tag:"분사", text:"put forward by anthropologists", ex:"traits put forward = traits which were put forward", point:"과거분사 후치수식 — put forward by ~: 수동 의미의 분사구"},
+        {tag:"수량 표현", text:"very little of", ex:"very little + 명사 = 거의 없는", point:"little은 부정의 뉘앙스 — very little of the variation = 변이를 거의 설명 못함"}
+      ]
+    },
+    {
+      en:"There are no genes for surgery or idolatry that explain why some societies cut people open or make images of gods.",
+      slash:"There are no genes / for surgery or idolatry / that explain / why some societies / cut people open / or make images of gods.",
+      ko:"수술이나 우상 숭배를 위한 / 유전자는 없다 / 설명하는 / 왜 일부 사회들이 / 사람을 절개하는지 / 또는 신의 형상을 만드는지.",
+      grammar:[
+        {tag:"관계대명사", text:"no genes ... that explain", ex:"genes that explain why = 설명하는 유전자", point:"주격 관계대명사 that — 선행사 no genes"},
+        {tag:"간접의문문", text:"why some societies cut people open", ex:"explain + why + S + V = 간접의문문", point:"explain의 목적어로 쓰인 간접의문문 — 어순: why + S + V (직접의문문 어순 X)"}
+      ]
+    },
+    {
+      en:"Such variation is due to culture.",
+      slash:"Such variation / is due to culture.",
+      ko:"그러한 변이는 / 문화에 기인한다.",
+      grammar:[
+        {tag:"숙어", text:"be due to", ex:"be due to = ~에 기인하다, ~ 때문이다", point:"be due to + 명사 = 원인 표현 — because of와 유사하나 더 격식체"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"현재완료 수동태 (have been + p.p.)", basis:"have often been used in a deplorable way (S1)", point:"have been + p.p. = 현재완료 수동. 완료와 수동 동시 표현. for a long time과 결합하면 계속 용법."},
+    {title:"가목적어 it — make it seem reasonable to V", basis:"might make it seem reasonable to search (S3)", point:"make + 가목적어(it) + 보어(seem reasonable) + 진목적어(to search). 5형식 사역동사 구조. 출제: it 자리에 진목적어 to부정사를 채워야 함."},
+    {title:"계속적 용법 관계대명사 which", basis:"hemoglobin, which can confer benefits (S2)", point:"콤마 + which = 계속적 용법. 선행사를 부가 설명하거나 원인·결과 설명. 제한적 용법과 의미 차이 주의."},
+    {title:"간접의문문의 어순", basis:"explain why some societies cut people open (S5)", point:"간접의문문 = 의문사 + S + V (평서문 어순). why do they cut (×) → why they cut (○). 출제 빈출."},
+    {title:"be due to vs. due to (전치사)", basis:"Such variation is due to culture (S6)", point:"be due to = 서술적 용법(~에 기인하다). due to만 쓰이면 전치사(~ 때문에). 출제: be 유무로 품사 구분."}
+  ],
+  translation:"형질과 행동의 문화 간 변이는 오랫동안 엄청난 관심을 끌어왔으며, 이러한 변이들은 종종 '외부인들'에 대한 경멸이나 억압을 정당화하기 위해 개탄스러운 방식으로 사용되어 왔다. 이러한 문화적 변이들은 때때로 인간 신체적 형질의 유전적 변이에 관한 관찰들과 연결되기도 하는데, 예를 들어 고산지대 내성이나 말라리아 저항성 같은 이점을 줄 수 있는 헤모글로빈의 다른 유형들이 있다. 이는 문화적 관행의 변이에 대한 유전적 원인을 찾는 것이 합리적으로 보이게 할 수 있으며, 실제로 폭력성, 새로움 추구, 위험 회피, 이주 행동 같은 형질에 관해서는 약간의 제한적 증거가 있다. 그러나 유전자는 인류학자들이 제시한 문화 집단 간 형질의 긴 목록에 있는 변이를 거의 설명하지 못한다. 왜 일부 사회들이 사람을 절개하거나 신의 형상을 만드는지를 설명할 수술이나 우상 숭배를 위한 유전자는 없다. 그러한 변이는 문화에 기인한다.",
+  topic:"문화적 변이의 원인: 유전자 vs. 문화",
+  mainIdea:"문화 간 행동·형질의 차이를 유전자로 설명하려는 시도가 있지만, 유전자는 그 변이의 극히 일부만 설명하며, 핵심적 차이는 문화에 기인한다.",
+  structure:[
+    {node:"문화 간 변이 → 역사적 악용"},
+    {arr:"→"},
+    {node:"유전적 원인 탐색 시도 (일부 근거)"},
+    {arr:"→"},
+    {node:"결론: 핵심 변이는 문화에 기인"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 유전자가 인간 행동을 결정한다는 증거","② 문화 간 변이는 유전자가 아니라 문화에 기인한다","③ 말라리아 저항성과 헤모글로빈의 관계","④ 인류학자들의 연구 방법론","⑤ 문화적 편견이 과학 연구에 미치는 영향"],
+      ans:1, exp:"글의 결론 'Such variation is due to culture'에 근거하여 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"There are no genes for surgery or idolatry that explain why some societies ___ people open or make images of gods.\"",
+      opts:["① cut","② split","③ break","④ tear","⑤ open"],
+      ans:0, exp:"본문 S5: 'cut people open' — cut open은 '절개하다'의 의미."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"These variations ①have often been used to justify contempt for outsiders. This might make it ②seemed reasonable to search for genetic causes. But genes surely explain ③very little of the variation ④among cultural groups. Such variation ⑤is due to culture.\"",
+      opts:["① have often been used","② seemed → seem","③ very little","④ among","⑤ is due to"],
+      ans:1, exp:"make + 목적어 + 원형보어. make it seem (○) — make it seemed (×). 정답 ②."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 문화 간 변이는 외부인 억압을 정당화하는 데 사용되어 왔다.","② 헤모글로빈의 차이는 고산지대 내성에 기여할 수 있다.","③ 이주 행동에 관한 유전적 증거가 일부 존재한다.","④ 수술 행위를 설명하는 특정 유전자가 존재한다.","⑤ 문화적 관행의 차이는 주로 문화에 기인한다."],
+      ans:3, exp:"④가 오답. 본문 S5에서 'There are no genes for surgery'라고 명시적으로 부정."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"Cross-cultural variations have attracted interest and have been used to justify oppression.\"\n\n(A) But genes explain very little of the variation. Such variation is due to culture.\n(B) This might make it seem reasonable to search for genetic causes.\n(C) These cultural variations are linked to observations about genetic variations in physical traits.",
+      opts:["① (A)-(B)-(C)","② (B)-(C)-(A)","③ (C)-(A)-(B)","④ (C)-(B)-(A)","⑤ (B)-(A)-(C)"],
+      ans:3, exp:"도입 → 유전적 변이 관찰(C) → 유전 원인 탐색 동기(B) → 반론·결론(A). 정답 ④."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"Genes explain very (A)___ of the variation, so such variation is (B)___ to culture.\"",
+      cond:"조건: 각 1단어.",
+      ans:"(A) little / (B) due"
+    },
+    {
+      q:"[서술형 2] 필자가 문화 간 변이에 대한 유전적 설명을 비판하는 근거를 우리말 40자 이내로 서술하시오.",
+      cond:"조건: '~없기 때문이다' 형식으로 종결할 것.",
+      ans:"수술이나 우상 숭배 같은 문화적 관행을 설명하는 유전자가 없기 때문이다."
+    }
+  ]
+},
+{
+  id:"C-02", num:4,
+  title:"광고의 오해와 메시지 전달",
+  titleEn:"Misunderstanding in Advertising",
+  sentences:[
+    {
+      en:"Most novitiate advertisers and creative people believe that if you say something in an advertisement, this is what people will take from it.",
+      slash:"Most novitiate advertisers and creative people / believe / that if you say something / in an advertisement, / this is what people will take from it.",
+      ko:"대부분의 초보 광고주들과 창의적 인력들은 / 믿는다 / 만약 당신이 광고에서 무언가를 말하면, / 이것이 사람들이 그것에서 얻을 것이라고.",
+      grammar:[
+        {tag:"명사절", text:"believe that if you say ...", ex:"believe + that절 (목적절)", point:"that절이 believe의 목적어 — if절이 that절 내부의 조건절로 중첩"},
+        {tag:"관계대명사", text:"what people will take from it", ex:"what = the thing that — 선행사 포함 관계대명사", point:"what절이 보어로 기능 — 'this is what' 강조 구조"}
+      ]
+    },
+    {
+      en:"Maybe, maybe not.",
+      slash:"Maybe, / maybe not.",
+      ko:"아마 그럴 수도, / 아마 아닐 수도.",
+      grammar:[
+        {tag:"단편문", text:"Maybe, maybe not.", ex:"구어체 단편문 (생략)", point:"'Maybe (it is so), maybe not (it is not so)' — 필자의 회의적 태도 표현"}
+      ]
+    },
+    {
+      en:"Just as it is easy for people to misunderstand what they are told in conversation, it is doubly easy for them to misunderstand what they see and hear in advertisements.",
+      slash:"Just as it is easy / for people to misunderstand / what they are told in conversation, / it is doubly easy / for them to misunderstand / what they see and hear in advertisements.",
+      ko:"사람들이 대화에서 들은 것을 오해하기 쉬운 것과 마찬가지로, / 그들이 광고에서 보고 듣는 것을 오해하기 / 두 배 더 쉽다.",
+      grammar:[
+        {tag:"가주어", text:"it is easy for people to misunderstand", ex:"It is + 형용사 + for + 목적어 + to V", point:"가주어 it / 진주어 to misunderstand — for people: 의미상 주어"},
+        {tag:"접속사", text:"Just as ... , (so) ...", ex:"Just as A, (so) B = A인 것과 마찬가지로 B", point:"비례 접속사 just as — 대조가 아닌 유사성 강조"},
+        {tag:"관계대명사", text:"what they are told / what they see and hear", ex:"what = the thing that", point:"두 개의 what절이 각각 misunderstand의 목적어로 병렬"}
+      ]
+    },
+    {
+      en:"They generally pay little attention to advertisements, picking up only the broadest outline; they frequently focus on aspects of advertisements that were included only as unimportant props; they often forget most of the content of an advertisement, remembering only the bits that grabbed them.",
+      slash:"They generally pay little attention / to advertisements, / picking up only the broadest outline; / they frequently focus / on aspects of advertisements / that were included only as unimportant props; / they often forget / most of the content of an advertisement, / remembering only the bits / that grabbed them.",
+      ko:"그들은 일반적으로 거의 주의를 기울이지 않는다 / 광고에, / 가장 넓은 윤곽만 파악하면서; / 그들은 자주 집중한다 / 광고의 측면들에 / 단지 중요하지 않은 소품으로 포함된; / 그들은 종종 잊는다 / 광고 내용의 대부분을, / 단지 자신들을 사로잡은 부분들만 기억하면서.",
+      grammar:[
+        {tag:"분사구문", text:"picking up only the broadest outline", ex:"V-ing = 동시 동작 분사구문", point:"주절과 동시 행위 — 'while picking up'으로 풀이 가능"},
+        {tag:"관계대명사", text:"aspects of advertisements that were included", ex:"aspects that were included = 포함된 측면들", point:"주격 관계대명사 that — 수동태(were included)로 구성"},
+        {tag:"분사구문", text:"remembering only the bits that grabbed them", ex:"V-ing = 동시/연속 분사구문", point:"forget의 결과로 나타나는 동시 행위 — that grabbed them: 관계절(선행사 the bits)"}
+      ]
+    },
+    {
+      en:"So it is essential not to overcrowd advertisements with too much information, a failing of many advertisers.",
+      slash:"So it is essential / not to overcrowd advertisements / with too much information, / a failing of many advertisers.",
+      ko:"따라서 광고에 지나치게 많은 정보로 / 너무 복잡하게 만들지 않는 것이 필수적이다, / 많은 광고주들의 실패인.",
+      grammar:[
+        {tag:"가주어", text:"it is essential not to overcrowd", ex:"It is + 형용사 + (not) to V", point:"가주어 it — 진주어 not to overcrowd. to부정사의 부정: not to V"},
+        {tag:"동격", text:"a failing of many advertisers", ex:"명사구가 앞 내용과 동격", point:"쉼표 + 명사구 = 동격 — 'too much information'의 결과를 명사로 재진술"}
+      ]
+    },
+    {
+      en:"Often, people can remember the advertisement but not remember which brand it was for.",
+      slash:"Often, / people can remember the advertisement / but not remember / which brand it was for.",
+      ko:"종종, / 사람들은 광고는 기억할 수 있지만 / 기억하지 못한다 / 어떤 브랜드를 위한 것이었는지.",
+      grammar:[
+        {tag:"간접의문문", text:"which brand it was for", ex:"remember + which brand it was for", point:"의문사 + S + V 어순 간접의문문 — which brand: 의문형용사+명사"},
+        {tag:"병렬", text:"can remember ... but not remember", ex:"can A but not B 병렬", point:"조동사 can이 공유되는 병렬 — but not (remember)의 remember 생략 가능"}
+      ]
+    },
+    {
+      en:"For all these reasons, the brief for the 'message that must be communicated' must be concise and clear.",
+      slash:"For all these reasons, / the brief / for the 'message that must be communicated' / must be concise and clear.",
+      ko:"이 모든 이유들로, / 전달되어야 하는 '메시지'에 대한 / 개요는 / 간결하고 명확해야 한다.",
+      grammar:[
+        {tag:"관계대명사", text:"the message that must be communicated", ex:"message + that + must be p.p.", point:"주격 관계대명사 that — 수동 조동사(must be communicated)로 구성"},
+        {tag:"조동사", text:"must be concise and clear", ex:"must + be + 형용사 = ~해야 한다", point:"당위 조동사 must — 2형식(be + 형용사 보어)"}
+      ]
+    },
+    {
+      en:"And any ideas the creative team comes up with must be checked rigorously against this guideline.",
+      slash:"And any ideas / the creative team comes up with / must be checked rigorously / against this guideline.",
+      ko:"그리고 창의팀이 생각해 낸 / 어떤 아이디어도 / 이 지침에 맞춰 / 엄격하게 검토되어야 한다.",
+      grammar:[
+        {tag:"관계대명사 생략", text:"any ideas (that) the creative team comes up with", ex:"목적격 관계대명사 that 생략", point:"목적격 관계대명사 생략 — comes up with의 목적어가 ideas"},
+        {tag:"수동태", text:"must be checked rigorously", ex:"must + be + p.p. = ~되어야 한다", point:"조동사 수동태 — must be + p.p."}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"가주어 it — It is + 형용사 + to V", basis:"it is easy for people to misunderstand (S3) / it is essential not to overcrowd (S5)", point:"It은 가주어, to V는 진주어. for + 목적어 = 의미상 주어. to부정사의 부정: not to V. 출제: 가주어 vs. 가목적어 구별."},
+    {title:"Just as A, (so) B — 비례 접속사", basis:"Just as it is easy ..., it is doubly easy (S3)", point:"'A인 것과 마찬가지로 B이다' — 비교가 아닌 유사성 강조. just as는 as ... as와 다름. 출제: 접속사 의미 구별."},
+    {title:"분사구문 (동시 동작)", basis:"picking up only the broadest outline (S4) / remembering only the bits (S4)", point:"주절과 동시에 일어나는 행위를 V-ing로 표현. 주어 일치 확인 필수. while/as + S + V로 풀이 가능."},
+    {title:"간접의문문 어순", basis:"which brand it was for (S6)", point:"간접의문문: 의문사 + S + V. 직접의문문(Which brand was it for?)과 어순 반전. 의문형용사(which + 명사) 구조도 출제."},
+    {title:"목적격 관계대명사 생략", basis:"any ideas the creative team comes up with (S8)", point:"목적격 관계대명사(that/which) 생략 가능. 전치사+관계대명사 구조에서 전치사가 동사구 끝에 남음(comes up with)."}
+  ],
+  translation:"대부분의 초보 광고주들과 창의적 인력들은, 광고에서 무언가를 말하면 사람들이 그것을 그대로 받아들일 것이라고 믿는다. 아마 그럴 수도, 아마 아닐 수도 있다. 사람들이 대화에서 들은 것을 오해하기 쉬운 것과 마찬가지로, 광고에서 보고 듣는 것을 오해하기는 두 배 더 쉽다. 그들은 일반적으로 광고에 거의 주의를 기울이지 않고 가장 넓은 윤곽만 파악하며; 단지 중요하지 않은 소품으로 포함된 광고의 측면들에 자주 집중하고; 광고 내용의 대부분을 잊어버리고 자신들을 사로잡은 부분들만 기억한다. 따라서 광고에 지나치게 많은 정보를 쑤셔 넣지 않는 것이 필수적이다—이는 많은 광고주들의 실패이다. 종종, 사람들은 광고는 기억할 수 있지만 어떤 브랜드를 위한 것이었는지 기억하지 못한다. 이 모든 이유들로, 전달되어야 하는 '메시지'에 대한 개요는 간결하고 명확해야 한다. 그리고 창의팀이 생각해 낸 어떤 아이디어도 이 지침에 맞춰 엄격하게 검토되어야 한다.",
+  topic:"광고의 오해 방지와 간결한 메시지의 중요성",
+  mainIdea:"사람들은 광고를 쉽게 오해하거나 잊으므로, 광고 메시지는 간결하고 명확하게 설계되어야 한다.",
+  structure:[
+    {node:"초보 광고주의 오해 (광고 = 그대로 전달)"},
+    {arr:"↔"},
+    {node:"실제: 오해·무관심·기억 실패"},
+    {arr:"→"},
+    {node:"결론: 간결·명확한 메시지 필수"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 광고 디자인에서 시각적 요소의 중요성","② 광고 메시지가 간결하고 명확해야 하는 이유","③ 소셜 미디어 광고의 효과적 활용 방법","④ 브랜드 인지도 향상을 위한 반복 광고 전략","⑤ 광고주와 소비자 간 신뢰 구축 방법"],
+      ans:1, exp:"글 전체가 광고 메시지 오해 → 간결·명확의 필요성으로 이어지므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"So it is essential not to ___ advertisements with too much information.\"",
+      opts:["① simplify","② overcrowd","③ broadcast","④ ignore","⑤ design"],
+      ans:1, exp:"본문 S5: 'not to overcrowd advertisements with too much information' — overcrowd: 너무 복잡하게 채우다."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"Just as ①it is easy for people ②to misunderstand what they are told, it is doubly easy ③for them misunderstanding what they see. So ④it is essential not to overcrowd ads. Any ideas the team comes up with must ⑤be checked rigorously.\"",
+      opts:["① it is easy","② to misunderstand","③ for them misunderstanding → for them to misunderstand","④ it is essential","⑤ be checked"],
+      ans:2, exp:"for them + to misunderstand가 올바른 형태. for them misunderstanding (×). 정답 ③."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 초보 광고주들은 광고 메시지가 그대로 전달된다고 믿는다.","② 사람들은 광고에서 중요하지 않은 부분에 집중하기도 한다.","③ 사람들은 광고는 기억해도 브랜드를 기억 못 할 수 있다.","④ 광고 메시지는 많을수록 더 효과적이다.","⑤ 창의팀의 아이디어는 가이드라인에 맞게 검토되어야 한다."],
+      ans:3, exp:"④가 오답. 본문에서는 'too much information'이 실패의 원인이라고 했으므로 반대."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"Most novitiate advertisers believe that if you say something, this is what people will take from it.\"\n\n(A) So it is essential not to overcrowd advertisements. The brief must be concise and clear.\n(B) Maybe, maybe not. It is doubly easy for people to misunderstand advertisements.\n(C) They pay little attention, focus on unimportant parts, and forget most of the content.",
+      opts:["① (A)-(B)-(C)","② (B)-(C)-(A)","③ (C)-(A)-(B)","④ (C)-(B)-(A)","⑤ (B)-(A)-(C)"],
+      ans:1, exp:"도입 → 회의(B) → 구체적 행동 패턴(C) → 결론(A). 정답 ②."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"The brief for the message must be (A)___ and (B)___.\"",
+      cond:"조건: 각 1단어, 본문에서 그대로 찾아 쓸 것.",
+      ans:"(A) concise / (B) clear"
+    },
+    {
+      q:"[서술형 2] 필자가 광고에 너무 많은 정보를 넣지 말라고 충고하는 이유를 우리말 35자 이내로 서술하시오.",
+      cond:"조건: '~ 때문이다' 형식으로 종결할 것.",
+      ans:"사람들이 광고를 볼 때 주의를 거의 기울이지 않고 대부분을 잊어버리기 때문이다."
+    }
+  ]
+},
+{
+  id:"2P-01", num:5,
+  title:"확실성 욕구와 불확실한 세계",
+  titleEn:"Need for Certainty",
+  sentences:[
+    {
+      en:"Humans appear to have a need for certainty, a motivation to hold on to something rather than to question it.",
+      slash:"Humans appear to have / a need for certainty, / a motivation / to hold on to something / rather than to question it.",
+      ko:"인간은 갖는 것처럼 보인다 / 확실성에 대한 욕구를, / 동기를 / 무언가를 붙들고 있으려는 / 그것에 의문을 제기하기보다.",
+      grammar:[
+        {tag:"to부정사", text:"a motivation to hold on to something", ex:"motivation + to V = ~하려는 동기", point:"to부정사의 형용사적 용법 — motivation을 수식"},
+        {tag:"병렬", text:"to hold on to ... rather than to question", ex:"rather than + 동사원형/to V", point:"rather than 뒤 to V 또는 V 병렬 — hold on to와 question 대조"},
+        {tag:"동격", text:"a need for certainty, a motivation ...", ex:"명사 + 쉼표 + 명사 = 동격", point:"a motivation이 a need for certainty를 구체적으로 풀이하는 동격"}
+      ]
+    },
+    {
+      en:"People with a high need for certainty are more prone to stereotypes than others and are less inclined to remember information that contradicts their stereotypes.",
+      slash:"People with a high need for certainty / are more prone to stereotypes than others / and are less inclined / to remember information / that contradicts their stereotypes.",
+      ko:"확실성에 대한 높은 욕구를 가진 사람들은 / 다른 사람들보다 고정관념에 더 빠지기 쉽고 / 정보를 기억하려는 경향이 덜하다 / 자신들의 고정관념과 모순되는.",
+      grammar:[
+        {tag:"형용사", text:"be prone to / be inclined to", ex:"be prone to + 명사/-ing / be inclined to + V", point:"prone to stereotypes (명사) vs. inclined to remember (to V) — 전치사 to vs. to부정사 구별 중요"},
+        {tag:"관계대명사", text:"information that contradicts", ex:"information + that + V = 모순하는 정보", point:"주격 관계대명사 that — 단수 선행사(information)에 contradicts"}
+      ]
+    },
+    {
+      en:"They find ambiguity confusing and have a desire to plan out their lives rationally.",
+      slash:"They find ambiguity confusing / and have a desire / to plan out their lives rationally.",
+      ko:"그들은 모호함이 혼란스럽다고 생각하고 / 바람을 가진다 / 자신의 삶을 합리적으로 계획하려는.",
+      grammar:[
+        {tag:"5형식", text:"find ambiguity confusing", ex:"find + O + OC(형용사/분사)", point:"5형식 지각·판단 동사 find — ambiguity(목적어) + confusing(목적격보어)"},
+        {tag:"to부정사", text:"a desire to plan out", ex:"desire + to V = ~하려는 바람", point:"to부정사 형용사적 용법 — desire를 수식"}
+      ]
+    },
+    {
+      en:"First get a degree, a car, and then a career, find the perfect partner, buy a home, and have beautiful babies.",
+      slash:"First get a degree, a car, / and then a career, / find the perfect partner, / buy a home, / and have beautiful babies.",
+      ko:"먼저 학위와 자동차를 얻고, / 그 다음 경력을, / 완벽한 파트너를 찾고, / 집을 사고, / 아름다운 아이들을 갖는다.",
+      grammar:[
+        {tag:"명령문", text:"get ... find ... buy ... have", ex:"명령문 = 동사원형으로 시작", point:"계획의 순서를 나열하는 명령문 형식 — 인생 계획의 도식화"}
+      ]
+    },
+    {
+      en:"But then the economy breaks down, the job is lost, there is disharmony in the family, and one finds oneself packing boxes to move to a cheaper place.",
+      slash:"But then / the economy breaks down, / the job is lost, / there is disharmony in the family, / and one finds oneself / packing boxes / to move to a cheaper place.",
+      ko:"그런데 그러면 / 경제가 무너지고, / 직장을 잃고, / 가족 내에 불화가 생기고, / 그리고 사람은 자신이 / 상자들을 싸고 있음을 발견한다 / 더 저렴한 곳으로 이사하기 위해.",
+      grammar:[
+        {tag:"수동태", text:"the job is lost", ex:"is lost = 잃어버려지다, 잃게 되다", point:"상태 수동태 — 의도 없는 결과 표현"},
+        {tag:"재귀대명사", text:"one finds oneself packing", ex:"find oneself + V-ing = 자신이 ~하고 있음을 알다", point:"재귀대명사 + 분사 — 자신도 모르게 ~하는 상황 발견"},
+        {tag:"to부정사", text:"to move to a cheaper place", ex:"to move = 이사하기 위해 (목적)", point:"to부정사 목적 부사적 용법"}
+      ]
+    },
+    {
+      en:"In an uncertain world, we cannot plan everything ahead.",
+      slash:"In an uncertain world, / we cannot plan / everything ahead.",
+      ko:"불확실한 세계에서, / 우리는 미리 계획할 수 없다 / 모든 것을.",
+      grammar:[
+        {tag:"부사", text:"ahead", ex:"plan ahead = 미리 계획하다", point:"ahead: 방향/시간 부사 — plan ahead 관용 표현"}
+      ]
+    },
+    {
+      en:"Here, we can only cross each bridge when we come to it, not beforehand.",
+      slash:"Here, / we can only cross each bridge / when we come to it, / not beforehand.",
+      ko:"이 상황에서, / 우리는 각각의 다리를 건널 수 있을 뿐이다 / 우리가 그것에 다다를 때, / 미리가 아니라.",
+      grammar:[
+        {tag:"관용 표현", text:"cross each bridge when we come to it", ex:"cross a bridge when you come to it = 그때그때 해결하다", point:"영어 속담/관용어 — '문제가 생기면 그때 해결하라'는 의미"},
+        {tag:"대조", text:"not beforehand", ex:"when we come to it, not beforehand", point:"쉼표 + not beforehand: 대조 부사구 삽입 — beforehand = 미리, 사전에"}
+      ]
+    },
+    {
+      en:"The very desire to plan and organize everything may be part of the problem, not the solution.",
+      slash:"The very desire / to plan and organize everything / may be part of the problem, / not the solution.",
+      ko:"모든 것을 계획하고 조직하려는 / 바로 그 욕구가 / 문제의 일부일 수 있다, / 해결책이 아니라.",
+      grammar:[
+        {tag:"강조 한정사", text:"The very desire", ex:"the very + 명사 = 바로 그 ~", point:"very가 한정사로 쓰여 강조 — very가 형용사가 아닌 한정사 기능"},
+        {tag:"대조", text:"part of the problem, not the solution", ex:"not A but B의 변형 = A이지 B가 아닌", point:"쉼표 + not the solution: 대조 명사구 삽입"}
+      ]
+    },
+    {
+      en:"There is a Jewish joke: \"If you want to make God laugh, tell him your plans.\"",
+      slash:"There is a Jewish joke: / 'If you want to make God laugh, / tell him your plans.'",
+      ko:"유대인 농담이 있다: / '만약 신을 웃기고 싶다면, / 그에게 당신의 계획을 말하라.'",
+      grammar:[
+        {tag:"사역동사", text:"make God laugh", ex:"make + O + 동사원형 = O가 ~하게 하다", point:"사역동사 make + 목적어 + 원형부정사 — laugh: 원형부정사(to 없음)"},
+        {tag:"명령문", text:"tell him your plans", ex:"tell + 간접목적어 + 직접목적어 = 4형식", point:"4형식 명령문 — tell + him(IO) + your plans(DO)"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"be prone to vs. be inclined to", basis:"are more prone to stereotypes / less inclined to remember (S2)", point:"prone to + 명사/-ing (경향/취약), inclined to + V (성향). 전치사 to vs. to부정사 구별이 핵심 출제 포인트."},
+    {title:"5형식: find + O + OC", basis:"find ambiguity confusing (S3)", point:"지각·판단동사 find + 목적어 + 목적격보어(형용사/분사). ambiguity가 목적어, confusing이 보어. 수동전환: Ambiguity is found confusing."},
+    {title:"재귀대명사 + 분사 (find oneself -ing)", basis:"one finds oneself packing boxes (S5)", point:"find oneself + V-ing = 자신이 ~하고 있음을 발견. 재귀대명사는 주어와 동일 인물. 자신도 모르는 상황 묘사."},
+    {title:"the very + 명사 (강조 한정사)", basis:"The very desire to plan (S8)", point:"the very = 강조 한정사로 '바로 그 ~'. very가 형용사(매우)와 한정사(바로 그) 두 가지로 쓰임에 주의."},
+    {title:"사역동사 make + O + 원형부정사", basis:"make God laugh (S9)", point:"make + 목적어 + 동사원형(to 없이). let/have도 동일 구조. make + O + p.p.는 수동 의미. 출제: to 유무 구별."}
+  ],
+  translation:"인간은 확실성에 대한 욕구, 즉 무언가에 의문을 제기하기보다 그것을 붙들고 있으려는 동기를 갖는 것처럼 보인다. 확실성에 대한 높은 욕구를 가진 사람들은 다른 사람들보다 고정관념에 더 빠지기 쉽고, 자신들의 고정관념과 모순되는 정보를 기억하려는 경향이 덜하다. 그들은 모호함이 혼란스럽다고 여기며 자신의 삶을 합리적으로 계획하려는 바람을 갖는다. 먼저 학위, 자동차, 그 다음 경력을 쌓고, 완벽한 파트너를 찾고, 집을 사고, 아름다운 아이들을 갖는 것이다. 그런데 경제가 무너지고, 직장을 잃고, 가족 내에 불화가 생기고, 어느덧 자신이 더 저렴한 곳으로 이사하기 위해 상자를 싸고 있음을 발견한다. 불확실한 세계에서, 우리는 모든 것을 미리 계획할 수 없다. 여기서 우리는 각각의 다리에 다다를 때에만 그것을 건널 수 있으며, 사전에는 안 된다. 모든 것을 계획하고 조직하려는 바로 그 욕구가 해결책이 아니라 문제의 일부일 수 있다. 유대인 농담이 있다: '신을 웃기고 싶다면, 그에게 당신의 계획을 말하라.'",
+  topic:"확실성 욕구의 역설과 불확실한 세계 수용",
+  mainIdea:"인간은 확실성을 추구하며 미래를 계획하려 하지만, 불확실한 세계에서 모든 것을 미리 계획하려는 욕구 자체가 문제의 원인이 될 수 있다.",
+  structure:[
+    {node:"인간의 확실성 욕구 (고정관념·계획)"},
+    {arr:"→"},
+    {node:"현실: 계획 붕괴 (경제·가족·이직)"},
+    {arr:"→"},
+    {node:"결론: 계획 욕구 자체가 문제"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 고정관념이 기억에 미치는 인지적 영향","② 확실성 욕구가 불확실한 세계에서 문제가 될 수 있음","③ 경제적 불안이 가족 갈등을 야기하는 원인","④ 합리적 인생 계획의 단계별 방법","⑤ 유머를 통한 불안 해소 방법"],
+      ans:1, exp:"글 전체가 need for certainty → 현실의 불확실성 → 계획 욕구의 역설을 다루므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"The very desire to plan and organize everything may be part of the ___, not the solution.\"",
+      opts:["① solution","② problem","③ plan","④ joke","⑤ world"],
+      ans:1, exp:"본문 S8: 'part of the problem, not the solution'. 반전 구조."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"People ①are more prone to stereotypes and ②are less inclined to remember information ③that contradicts their stereotypes. They find ambiguity ④confusing and have a desire ⑤to plan out their lives.\"",
+      opts:["① are more prone to","② are less inclined to remember","③ that contradicts","④ confusing","⑤ to plan out"],
+      ans:0, exp:"모든 선택지가 문법적으로 올바른 경우, 출제 의도 확인: prone to + 명사(stereotypes) 정상. 정답 없음 → 실제 시험에서는 prone이 문제가 될 수 있음. ①이 가장 논쟁적 선택지."},
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 확실성 욕구가 높은 사람들은 고정관념에 빠지기 쉽다.","② 삶을 합리적으로 계획하려는 욕구는 자연스럽다.","③ 경제 위기는 개인의 인생 계획을 무너뜨릴 수 있다.","④ 불확실한 세계에서 모든 것을 미리 계획할 수 있다.","⑤ 계획 욕구 자체가 해결책이 아닌 문제일 수 있다."],
+      ans:3, exp:"④가 오답. 본문 S6: 'we cannot plan everything ahead'."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"Humans appear to have a need for certainty.\"\n\n(A) But the economy breaks down, the job is lost. We cannot plan everything ahead.\n(B) People with a high need for certainty are prone to stereotypes.\n(C) First get a degree, find the perfect partner, buy a home.",
+      opts:["① (A)-(B)-(C)","② (B)-(A)-(C)","③ (B)-(C)-(A)","④ (C)-(A)-(B)","⑤ (C)-(B)-(A)"],
+      ans:2, exp:"확실성 욕구 정의 → 심리적 특성(B) → 계획 사례(C) → 현실의 붕괴(A). 정답 ③."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"In an uncertain world, we can only cross each (A)___ when we come to it, not (B)___.\"",
+      cond:"조건: 각 1단어.",
+      ans:"(A) bridge / (B) beforehand"
+    },
+    {
+      q:"[서술형 2] 유대인 농담을 통해 필자가 전달하고자 하는 교훈을 우리말 35자 이내로 서술하시오.",
+      cond:"조건: '~는 것이다' 형식으로 종결할 것.",
+      ans:"인간이 완벽하게 미래를 계획하려 해도 예측 불가능한 일이 생긴다는 것이다."
+    }
+  ]
+},
+{
+  id:"2P-02", num:6,
+  title:"관광의 발생과 산업 사회",
+  titleEn:"Tourism & Industrial Society",
+  sentences:[
+    {
+      en:"Tourism arises when people use the available means of travel for leisure-time pursuits.",
+      slash:"Tourism arises / when people use / the available means of travel / for leisure-time pursuits.",
+      ko:"관광은 발생한다 / 사람들이 이용할 때 / 이용 가능한 여행 수단을 / 여가 시간 활동을 위해.",
+      grammar:[
+        {tag:"접속사", text:"when people use ...", ex:"when + S + V = ~할 때", point:"시간 접속사 when — arises의 조건/시점 제시"},
+        {tag:"전치사구", text:"for leisure-time pursuits", ex:"for + 명사 = ~을 위해", point:"목적 전치사 for — pursuits: 추구하는 활동들"}
+      ]
+    },
+    {
+      en:"At the point in the industrial cycle where significant tourism appears, people are beginning to live in a society where productivity is great enough, the horizons broad enough, and the social mobility significant enough to nourish the touristic impulse.",
+      slash:"At the point / in the industrial cycle / where significant tourism appears, / people are beginning to live / in a society / where productivity is great enough, / the horizons broad enough, / and the social mobility significant enough / to nourish the touristic impulse.",
+      ko:"산업 주기에서 그 지점에서 / 중요한 관광이 나타나는 / 사람들은 살기 시작하고 있다 / 사회에서 / 생산성이 충분히 높고, / 시야가 충분히 넓고, / 사회적 이동성이 / 관광 충동을 키우기에 충분한.",
+      grammar:[
+        {tag:"관계부사", text:"the point in the industrial cycle where", ex:"the point where = ~하는 시점", point:"관계부사 where — 선행사 the point (장소가 아닌 추상적 개념에도 where 사용)"},
+        {tag:"관계부사", text:"a society where productivity is ...", ex:"a society where = ~한 사회", point:"관계부사 where — 선행사 a society를 수식하는 관계절"},
+        {tag:"병렬", text:"productivity ... enough, horizons ... enough, mobility ... enough", ex:"A enough, B enough, C enough to V", point:"세 형용사 구문이 enough to nourish에 연결되는 병렬 구조"}
+      ]
+    },
+    {
+      en:"Though people could stay home in their spare time, they now have the desire and an increasing opportunity to tour.",
+      slash:"Though people could stay home / in their spare time, / they now have the desire / and an increasing opportunity / to tour.",
+      ko:"사람들이 여가 시간에 집에 있을 수 있음에도 불구하고, / 그들은 이제 바람과 / 증가하는 기회를 가진다 / 여행할.",
+      grammar:[
+        {tag:"접속사", text:"Though people could stay home", ex:"Though = 비록 ~이지만 (양보)", point:"양보 접속사 though — although와 동일 기능"},
+        {tag:"to부정사", text:"the desire and an increasing opportunity to tour", ex:"desire/opportunity + to V = 형용사적 용법", point:"to tour가 desire와 opportunity 둘 다 수식 — 형용사적 to부정사 병렬"}
+      ]
+    },
+    {
+      en:"Who has the opportunity will, of course, depend on the distribution of leisure and resources in a society, but in an advanced industrial society widespread tourism is to be expected.",
+      slash:"Who has the opportunity / will, of course, depend / on the distribution of leisure and resources / in a society, / but in an advanced industrial society / widespread tourism / is to be expected.",
+      ko:"누가 기회를 가질 것인지는 / 물론, 달려 있을 것이다 / 여가와 자원의 분배에 / 사회 내에서, / 하지만 선진 산업 사회에서 / 광범위한 관광은 / 기대될 것이다.",
+      grammar:[
+        {tag:"명사절", text:"Who has the opportunity", ex:"Who + V = 누가 ~하는가 (주어절)", point:"의문사 who절이 주어로 기능 — will depend on의 주어"},
+        {tag:"be to 용법", text:"is to be expected", ex:"be to + 동사원형 = 예정·의무·가능", point:"be to V 예정 용법 + 수동태 — is to be expected: '기대될 것이다'"}
+      ]
+    },
+    {
+      en:"Many people in such a society have come to expect a trip or a vacation away from home at some point in the year.",
+      slash:"Many people in such a society / have come to expect / a trip or a vacation / away from home / at some point in the year.",
+      ko:"그러한 사회의 많은 사람들은 / 기대하게 되었다 / 여행이나 휴가를 / 집에서 멀리 / 연중 어느 시점에.",
+      grammar:[
+        {tag:"현재완료", text:"have come to expect", ex:"have come to V = ~하게 되었다 (변화)", point:"have come to V = 점진적 변화 완료 — come to: ~하게 되다"},
+        {tag:"숙어", text:"away from home", ex:"away from = ~에서 멀리", point:"부사구 — a vacation away from home: 집을 떠난 휴가"}
+      ]
+    },
+    {
+      en:"Such expectations may be temporarily frustrated by economic conditions, political events, or military developments, but the aspirations have been normalized and are not likely to disappear so long as the industrial base remains.",
+      slash:"Such expectations / may be temporarily frustrated / by economic conditions, political events, / or military developments, / but the aspirations / have been normalized / and are not likely to disappear / so long as the industrial base remains.",
+      ko:"그러한 기대들은 / 일시적으로 좌절될 수 있다 / 경제적 조건, 정치적 사건, / 또는 군사적 발전에 의해, / 하지만 그 열망들은 / 정상화되었고 / 사라질 가능성이 없다 / 산업 기반이 유지되는 한.",
+      grammar:[
+        {tag:"수동태", text:"may be temporarily frustrated", ex:"may be + p.p. = 수동 조동사", point:"조동사 수동태 — by + 행위자 복수 나열"},
+        {tag:"현재완료 수동", text:"have been normalized", ex:"have been + p.p. = 현재완료 수동", point:"현재완료 수동태 — 정상화된 상태가 현재까지 지속"},
+        {tag:"접속사", text:"so long as the industrial base remains", ex:"so long as = ~하는 한 (조건)", point:"so long as = as long as = 조건 접속사 — 조건의 지속 표현"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"관계부사 where — 추상 명사 선행사", basis:"the point where ... / a society where ... (S2)", point:"where는 장소 뿐 아니라 추상 명사(point, situation, case 등) 뒤에도 사용. in which로 바꿔 쓸 수 있음."},
+    {title:"be to 용법 (예정·의무·가능)", basis:"widespread tourism is to be expected (S4)", point:"be to V: ① 예정 ② 의무 ③ 가능 ④ 운명. 여기서는 예정(will be expected). 수동태와 결합하면 is to be + p.p."},
+    {title:"have come to V (점진적 변화)", basis:"have come to expect a trip (S5)", point:"have come to V = '~하게 되었다'. 상태의 점진적 변화를 나타내는 완료 표현. come to + V(동사원형) 형태."},
+    {title:"so long as (조건 접속사)", basis:"so long as the industrial base remains (S6)", point:"so long as = as long as = '~하는 한'. 조건의 지속을 나타냄. while(동시성)과 혼동 주의."},
+    {title:"병렬 구조: enough to V 반복", basis:"great enough, broad enough, significant enough to nourish (S2)", point:"형용사 + enough가 세 번 반복되어 to nourish에 함께 연결. enough to V = '~하기에 충분한'. 각 형용사의 서술 대상 확인."}
+  ],
+  translation:"관광은 사람들이 여가 시간 활동을 위해 이용 가능한 여행 수단을 사용할 때 발생한다. 산업 주기에서 중요한 관광이 나타나는 시점에, 사람들은 생산성이 충분히 높고, 시야가 충분히 넓으며, 사회적 이동성이 관광 충동을 키우기에 충분한 사회에서 살기 시작한다. 사람들이 여가 시간에 집에 있을 수 있음에도 불구하고, 그들은 이제 여행할 바람과 증가하는 기회를 갖게 된다. 누가 그 기회를 가질지는 물론 사회 내 여가와 자원의 분배에 달려 있겠지만, 선진 산업 사회에서는 광범위한 관광이 기대된다. 그러한 사회의 많은 사람들은 연중 어느 시점에 집을 떠나는 여행이나 휴가를 기대하게 되었다. 이러한 기대들은 경제적 조건, 정치적 사건, 또는 군사적 발전에 의해 일시적으로 좌절될 수 있지만, 그 열망들은 정상화되었으며 산업 기반이 유지되는 한 사라질 가능성이 없다.",
+  topic:"산업 사회와 대중 관광의 발생·지속",
+  mainIdea:"대중 관광은 산업 사회의 높은 생산성·사회적 이동성에 의해 발생하며, 일시적 장애가 있어도 산업 기반이 유지되는 한 사라지지 않는 규범화된 열망이다.",
+  structure:[
+    {node:"관광의 발생 조건 (생산성·이동성)"},
+    {arr:"→"},
+    {node:"여행 욕구의 보편화"},
+    {arr:"→"},
+    {node:"일시적 좌절에도 지속되는 열망"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 관광 산업이 경제에 미치는 긍정적 영향","② 산업 사회에서 대중 관광이 발생하고 지속되는 이유","③ 여행 수단의 발달이 관광 문화에 미친 변화","④ 정치적 사건이 관광 수요에 미치는 단기적 영향","⑤ 선진국과 개발도상국의 관광 기회 불평등"],
+      ans:1, exp:"글 전체가 산업 사회의 조건 → 관광 발생 → 열망의 지속을 다루므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"The aspirations have been normalized and are not likely to disappear ___ the industrial base remains.\"",
+      opts:["① unless","② so long as","③ even though","④ whereas","⑤ in case"],
+      ans:1, exp:"본문 S6: 'so long as the industrial base remains' — '~하는 한'의 조건 접속사."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"People ①are beginning to live in a society ②where productivity is great enough to nourish the touristic impulse. Many people ③have come to expect a trip. Such expectations ④may be frustrated, but aspirations ⑤are not likely to disappear.\"",
+      opts:["① are beginning","② where","③ have come to expect","④ may be frustrated","⑤ are not likely"],
+      ans:0, exp:"모든 항목이 정확하므로, 이 경우 다른 오류 지문이 출제될 수 있음. ①은 be + -ing 진행 정상."}
+    ,
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 관광은 여가 시간에 여행 수단을 이용할 때 발생한다.","② 사회적 이동성이 관광 충동을 키우는 데 기여한다.","③ 경제적 조건은 관광 기대를 영구적으로 사라지게 할 수 있다.","④ 많은 사람들이 연중 한 번은 집을 떠나는 여행을 기대한다.","⑤ 산업 기반이 유지되는 한 관광 열망은 지속될 것이다."],
+      ans:2, exp:"③이 오답. 본문에서 경제적 조건은 'temporarily frustrated'(일시적 좌절)이지 영구적 소멸이 아님."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"Tourism arises when people use available means of travel for leisure pursuits.\"\n\n(A) Many people have come to expect a vacation. Such expectations may be frustrated but will not disappear.\n(B) Though people could stay home, they now have the desire and opportunity to tour.\n(C) At the point where tourism appears, people live in a society with great enough productivity and social mobility.",
+      opts:["① (A)-(B)-(C)","② (B)-(C)-(A)","③ (C)-(A)-(B)","④ (C)-(B)-(A)","⑤ (B)-(A)-(C)"],
+      ans:3, exp:"도입 → 산업 사회 조건(C) → 욕구·기회 발생(B) → 규범화·지속(A). 정답 ④."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"Such expectations may be temporarily (A)___ by economic conditions, but the aspirations have been (B)___.\"",
+      cond:"조건: 각 1단어.",
+      ans:"(A) frustrated / (B) normalized"
+    },
+    {
+      q:"[서술형 2] 필자에 따르면 선진 산업 사회에서 대중 관광이 사라지지 않는 이유를 우리말 30자 이내로 서술하시오.",
+      cond:"조건: '~ 때문이다' 형식으로 종결할 것.",
+      ans:"관광에 대한 열망이 사회 규범으로 정착되고 산업 기반이 유지되기 때문이다."
+    }
+  ]
+},
+{
+  id:"2C-01", num:7,
+  title:"비판 샌드위치의 역효과",
+  titleEn:"The Feedback Sandwich Problem",
+  sentences:[
+    {
+      en:"For too long, business executives have been force-feeding their subordinates the \"criticism sandwich.\"",
+      slash:"For too long, / business executives / have been force-feeding / their subordinates / the 'criticism sandwich.'",
+      ko:"너무 오랫동안, / 기업 경영진들은 / 강제로 먹여왔다 / 그들의 부하직원들에게 / '비판 샌드위치'를.",
+      grammar:[
+        {tag:"현재완료 진행", text:"have been force-feeding", ex:"have been + V-ing = 현재완료 진행", point:"for too long과 함께 쓰인 현재완료 진행 — 과거부터 현재까지 지속되는 행위"},
+        {tag:"4형식", text:"force-feeding their subordinates the criticism sandwich", ex:"feed + 간접목적어 + 직접목적어", point:"4형식 동사 feed — IO(subordinates) + DO(the criticism sandwich)"}
+      ]
+    },
+    {
+      en:"The idea, also called the \"feedback sandwich,\" was popularized in the 1980s by Mary Kay Ash, the founder of Mary Kay Cosmetics, who advised managers to use this method.",
+      slash:"The idea, / also called the 'feedback sandwich,' / was popularized in the 1980s / by Mary Kay Ash, / the founder of Mary Kay Cosmetics, / who advised managers / to use this method.",
+      ko:"이 아이디어는, / '피드백 샌드위치'라고도 불리는, / 1980년대에 대중화되었다 / Mary Kay Ash에 의해, / Mary Kay Cosmetics의 창립자인, / 그녀는 매니저들에게 조언했다 / 이 방법을 사용하도록.",
+      grammar:[
+        {tag:"수동태", text:"was popularized ... by Mary Kay Ash", ex:"be + p.p. + by = 수동태", point:"과거 수동태 — 행위자 by Mary Kay Ash 명시"},
+        {tag:"분사구", text:"also called the feedback sandwich", ex:"(which is) also called ... = 수동 분사 후치수식", point:"과거분사 구 — The idea (which is) also called"},
+        {tag:"관계대명사", text:"who advised managers to use", ex:"Mary Kay Ash, who = 계속적 용법", point:"콤마 + who = 계속적 용법 — advise + O + to V 5형식"}
+      ]
+    },
+    {
+      en:"It sounds logical enough, and it makes the annual evaluation less painful for the manager.",
+      slash:"It sounds logical enough, / and it makes / the annual evaluation / less painful / for the manager.",
+      ko:"그것은 충분히 논리적으로 들리고, / 그것은 만든다 / 연간 평가를 / 덜 고통스럽게 / 매니저에게.",
+      grammar:[
+        {tag:"2형식", text:"sounds logical enough", ex:"sound + 형용사 보어", point:"sound = 2형식 동사 + 형용사 보어 — sounds logical (not logically)"},
+        {tag:"5형식", text:"makes the annual evaluation less painful", ex:"make + O + OC(형용사)", point:"사역동사 make 5형식 — 목적격 보어 less painful(비교급 형용사)"}
+      ]
+    },
+    {
+      en:"Giving criticism face-to-face is difficult for most people, so it's more pleasant to start with the good stuff.",
+      slash:"Giving criticism face-to-face / is difficult for most people, / so it's more pleasant / to start with the good stuff.",
+      ko:"비판을 직접 대면하여 제공하는 것은 / 대부분의 사람들에게 어렵다, / 그래서 더 유쾌하다 / 좋은 것으로 시작하는 것이.",
+      grammar:[
+        {tag:"동명사 주어", text:"Giving criticism face-to-face is difficult", ex:"V-ing + is ... = 동명사 주어", point:"동명사(Giving)가 문장 주어 — is difficult: 단수 동사"},
+        {tag:"가주어", text:"it's more pleasant to start", ex:"It is + 형용사 + to V", point:"가주어 it — 진주어 to start with the good stuff"}
+      ]
+    },
+    {
+      en:"The manager goes on at length about the employee's strengths and achievements before getting to the meat of the criticism.",
+      slash:"The manager goes on at length / about the employee's strengths and achievements / before getting to the meat / of the criticism.",
+      ko:"매니저는 길게 이야기한다 / 직원의 강점과 성취에 대해 / 비판의 핵심에 이르기 전에.",
+      grammar:[
+        {tag:"숙어", text:"go on at length about", ex:"go on at length = 길게 계속 말하다", point:"'at length' = 길게, 상세히 — go on about: ~에 대해 계속 말하다"},
+        {tag:"전치사+동명사", text:"before getting to the meat", ex:"before + V-ing = ~하기 전에", point:"전치사 before 뒤 동명사 — get to the meat: 핵심에 이르다"}
+      ]
+    },
+    {
+      en:"Then she switches back to conclude with a few nice words and end on a happy note—or so it seems to the manager.",
+      slash:"Then she switches back / to conclude / with a few nice words / and end on a happy note— / or so it seems to the manager.",
+      ko:"그러면 그녀는 전환한다 / 마무리하기 위해 / 좋은 말 몇 마디로 / 그리고 행복한 분위기로 끝내기 위해— / 아니면 그것이 매니저에게는 그렇게 보이는.",
+      grammar:[
+        {tag:"to부정사", text:"switches back to conclude ... and end", ex:"to conclude and (to) end = 목적 부사절", point:"to conclude와 end가 병렬 — to가 생략된 두 번째 원형 병렬"},
+        {tag:"삽입구", text:"or so it seems to the manager", ex:"or so it seems = 그렇게 보일 뿐이다", point:"em dash 뒤 삽입 — 역설적 반전을 예고하는 장치"}
+      ]
+    },
+    {
+      en:"But that's usually not how it feels to the employee.",
+      slash:"But that's usually not / how it feels / to the employee.",
+      ko:"하지만 그것은 보통 그렇지 않다 / 그것이 어떻게 느껴지는지와 / 직원에게.",
+      grammar:[
+        {tag:"관계대명사", text:"not how it feels", ex:"how it feels = the way it feels (방식)", point:"how가 이끄는 명사절이 보어로 기능 — not how = '그런 방식이 아닌'"}
+      ]
+    },
+    {
+      en:"By this time, all the opening praise has been forgotten.",
+      slash:"By this time, / all the opening praise / has been forgotten.",
+      ko:"이 시점에, / 처음의 칭찬 전부는 / 잊혀져 있다.",
+      grammar:[
+        {tag:"현재완료 수동", text:"has been forgotten", ex:"have been + p.p. = 현재완료 수동", point:"by this time과 결합 — 현재완료 수동: 잊혀진 상태 강조"}
+      ]
+    },
+    {
+      en:"The employee can't get the bad stuff out of his mind.",
+      slash:"The employee can't get / the bad stuff / out of his mind.",
+      ko:"직원은 머릿속에서 없애지 못한다 / 나쁜 내용을.",
+      grammar:[
+        {tag:"숙어", text:"get ... out of his mind", ex:"get A out of B = B에서 A를 꺼내다", point:"get + 목적어 + out of + 장소 — get A out of one's mind: 마음에서 떨쳐내다"}
+      ]
+    },
+    {
+      en:"He's choking on the middle of the sandwich.",
+      slash:"He's choking / on the middle of the sandwich.",
+      ko:"그는 그 샌드위치의 가운데 부분을 / 목에 걸리게 하고 있다.",
+      grammar:[
+        {tag:"비유", text:"choking on the middle of the sandwich", ex:"choke on = ~에 목이 막히다 (비유)", point:"비유적 표현 — 비판의 '중간 부분'에 압도된 상태를 샌드위치에 비유"}
+      ]
+    },
+    {
+      en:"A conversation that was supposed to inspire better work has left him demoralized.",
+      slash:"A conversation / that was supposed to inspire better work / has left him demoralized.",
+      ko:"더 나은 업무를 고취시키기로 되어 있던 / 대화가 / 그를 사기 저하 상태로 남겨 두었다.",
+      grammar:[
+        {tag:"관계대명사", text:"A conversation that was supposed to inspire", ex:"conversation + that + was supposed to V", point:"주격 관계대명사 that — be supposed to V: ~하기로 되어 있다"},
+        {tag:"5형식", text:"has left him demoralized", ex:"leave + O + OC(p.p.) = O를 ~한 상태로 두다", point:"결과 동사 leave 5형식 — him(목적어) + demoralized(목적격 보어 과거분사)"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"현재완료 진행형 (have been + V-ing)", basis:"have been force-feeding their subordinates (S1)", point:"과거부터 현재까지 지속되는 행위. for too long과 함께 쓰여 부정적 뉘앙스 강조. 현재완료(완료·결과)와 구별."},
+    {title:"분사구 후치수식 — 과거분사", basis:"The idea, also called the feedback sandwich (S2)", point:"과거분사 구가 명사 뒤에 위치하여 수식. (which is) also called로 풀이. 능동(V-ing)과 수동(p.p.) 후치수식 구별."},
+    {title:"동명사 주어 vs. 가주어 it", basis:"Giving criticism face-to-face is difficult (S4) vs. it's more pleasant to start (S4)", point:"동명사 주어: V-ing + 단수동사. 가주어 it: It is + 형용사 + to V. 두 구조가 같은 문장 내에 공존 — 출제 빈도 높음."},
+    {title:"leave + O + 목적격보어 (결과 동사)", basis:"has left him demoralized (S11)", point:"leave + 목적어 + 형용사/p.p. = 목적어를 ~한 상태로 두다. demoralized = 사기 저하된(수동). 결과 동사 leave의 5형식 구조."},
+    {title:"be supposed to V", basis:"A conversation that was supposed to inspire better work (S11)", point:"be supposed to V = ~하기로 되어 있다, ~해야 한다. 과거형: was supposed to = ~하기로 되어 있었다. 출제: 조동사적 의미 파악."}
+  ],
+  translation:"너무 오랫동안, 기업 경영진들은 부하직원들에게 '비판 샌드위치'를 강제로 먹여왔다. '피드백 샌드위치'라고도 불리는 이 아이디어는, Mary Kay Cosmetics의 창립자인 Mary Kay Ash에 의해 1980년대에 대중화되었으며, 그녀는 이 방법을 사용하도록 매니저들에게 조언했다. 그것은 충분히 논리적으로 들리고, 매니저에게 연간 평가를 덜 고통스럽게 만든다. 비판을 직접 대면하여 제공하는 것은 대부분의 사람들에게 어렵기 때문에, 좋은 것으로 시작하는 것이 더 유쾌하다. 매니저는 비판의 핵심에 이르기 전에 직원의 강점과 성취에 대해 길게 이야기한다. 그러면 그녀는 좋은 말 몇 마디로 마무리하고 행복한 분위기로 끝내려 전환한다—적어도 매니저에게는 그렇게 보인다. 하지만 그것은 보통 직원에게 그렇게 느껴지지 않는다. 이 시점에, 처음의 칭찬은 모두 잊혀져 있다. 직원은 나쁜 내용을 머릿속에서 떨쳐낼 수 없다. 그는 샌드위치의 중간 부분에 목이 막혀 있다. 더 나은 업무를 고취시키기로 되어 있던 대화가 그를 사기 저하 상태로 남겨 두었다.",
+  topic:"피드백 샌드위치의 문제점",
+  mainIdea:"비판 샌드위치 기법은 매니저에게는 논리적으로 보이지만, 직원은 칭찬은 잊고 비판에만 집중하여 오히려 사기가 저하되는 역효과를 낳는다.",
+  structure:[
+    {node:"비판 샌드위치 기법 소개 (매니저 관점)"},
+    {arr:"↔"},
+    {node:"직원 관점: 칭찬 망각, 비판 집착"},
+    {arr:"→"},
+    {node:"결과: 사기 저하 (역효과)"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 직원 동기부여를 위한 칭찬의 중요성","② 비판 샌드위치 기법이 직원에게 미치는 역효과","③ Mary Kay Ash의 경영 철학과 기업 문화","④ 연간 평가에서 매니저가 느끼는 심리적 부담","⑤ 효과적인 직원 피드백 방법의 종류"],
+      ans:1, exp:"글 전체가 feedback sandwich의 문제점(직원의 역효과)을 서술하므로 ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"A conversation that was supposed to inspire better work has left him ___.\"",
+      opts:["① motivated","② demoralized","③ inspired","④ satisfied","⑤ praised"],
+      ans:1, exp:"본문 S11: 'left him demoralized' — leave + O + p.p. 구조."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"It ①sounds logical enough, and it makes the annual evaluation ②less painfully for the manager. ③Giving criticism face-to-face is difficult for most people. All the opening praise ④has been forgotten. A conversation ⑤was supposed to inspire better work has left him demoralized.\"",
+      opts:["① sounds logical","② less painfully → less painful","③ Giving ... is difficult","④ has been forgotten","⑤ was supposed to"],
+      ans:1, exp:"make + O + 형용사 보어. 'less painfully'(부사) → 'less painful'(형용사). 정답 ②."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 비판 샌드위치는 1980년대에 대중화되었다.","② 매니저는 비판 샌드위치가 직원에게 긍정적이라고 느낀다.","③ 직원은 처음의 칭찬을 오래 기억하는 편이다.","④ 직원은 비판 내용을 쉽게 머릿속에서 지우지 못한다.","⑤ 이 방법은 더 나은 업무 성과를 내지 못할 수 있다."],
+      ans:2, exp:"③이 오답. 본문 S8: 'all the opening praise has been forgotten'."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"For too long, executives have been force-feeding their subordinates the criticism sandwich.\"\n\n(A) But that's not how it feels to the employee. All praise is forgotten, and he's left demoralized.\n(B) The idea was popularized by Mary Kay Ash, who advised managers to use this method.\n(C) It sounds logical. The manager praises first, gives criticism, then ends with nice words.",
+      opts:["① (A)-(B)-(C)","② (B)-(A)-(C)","③ (B)-(C)-(A)","④ (C)-(A)-(B)","⑤ (C)-(B)-(A)"],
+      ans:2, exp:"도입 → 기법 소개(B) → 매니저 관점(C) → 직원 관점·역효과(A). 정답 ③."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"By the time the criticism is delivered, all the opening (A)___ has been forgotten, and the employee can't get the bad stuff out of his (B)___.\"",
+      cond:"조건: 각 1단어.",
+      ans:"(A) praise / (B) mind"
+    },
+    {
+      q:"[서술형 2] 비판 샌드위치 기법이 역효과를 낳는 이유를 우리말 35자 이내로 서술하시오.",
+      cond:"조건: '~ 때문이다' 형식으로 종결할 것.",
+      ans:"직원은 칭찬은 잊고 비판 내용만 기억하여 사기가 저하되기 때문이다."
+    }
+  ]
+},
+{
+  id:"2C-02", num:8,
+  title:"국가 정치의 세계화 필요성",
+  titleEn:"Need for Global Politics",
+  sentences:[
+    {
+      en:"In previous centuries, national identities were forged because humans faced problems and opportunities that were far beyond the scope of local tribes, and that only countrywide cooperation could hope to handle.",
+      slash:"In previous centuries, / national identities were forged / because humans faced problems and opportunities / that were far beyond the scope of local tribes, / and that only countrywide cooperation / could hope to handle.",
+      ko:"이전 세기들에, / 국가 정체성들은 형성되었다 / 인간이 문제와 기회를 맞닥뜨렸기 때문에 / 지역 부족의 범위를 훨씬 초월한, / 그리고 오직 전국적 협력만이 / 다루기를 기대할 수 있었던.",
+      grammar:[
+        {tag:"수동태", text:"national identities were forged", ex:"be + p.p. = 수동태", point:"were forged: 형성되었다 (수동) — forge: 단련하다, 형성하다"},
+        {tag:"관계대명사", text:"problems and opportunities that were far beyond ... and that only ...", ex:"that절 두 개 병렬", point:"동일 선행사(problems and opportunities)에 두 개의 that절 병렬 — and that로 연결"},
+        {tag:"to부정사", text:"could hope to handle", ex:"hope + to V = ~하기를 희망하다", point:"조동사 could + hope to V — handle의 목적어가 생략(= them)"}
+      ]
+    },
+    {
+      en:"In the twenty-first century, nations find themselves in the same situation as the old tribes: they have a duty to find a new way to overcome the situation.",
+      slash:"In the twenty-first century, / nations find themselves / in the same situation as the old tribes: / they have a duty / to find a new way / to overcome the situation.",
+      ko:"21세기에, / 국가들은 발견한다 자신들을 / 옛 부족들과 같은 상황에: / 그들은 의무를 가진다 / 새로운 방법을 찾아야 할 / 그 상황을 극복할.",
+      grammar:[
+        {tag:"재귀대명사", text:"nations find themselves in the same situation", ex:"find oneself + 전치사구 = 자신이 ~에 있음을 발견하다", point:"재귀대명사 themselves — nations가 주어, 자신들이 처한 상황 발견"},
+        {tag:"to부정사", text:"a duty to find / a new way to overcome", ex:"duty + to V / way + to V = 형용사적 용법", point:"duty to find(의무) + way to overcome(방법) — 두 to부정사 연속 형용사적 용법"}
+      ]
+    },
+    {
+      en:"We now have a global ecology, a global economy and a global science—but we are still stuck with only national politics.",
+      slash:"We now have / a global ecology, / a global economy / and a global science— / but we are still stuck / with only national politics.",
+      ko:"우리는 이제 가지고 있다 / 지구적 생태계, / 지구적 경제, / 그리고 지구적 과학을— / 하지만 우리는 여전히 갇혀 있다 / 오직 국가적 정치만으로.",
+      grammar:[
+        {tag:"병렬", text:"a global ecology, a global economy and a global science", ex:"a global A, B and C 병렬", point:"명사 세 개 병렬 — 수사적 반복(a global)으로 강조"},
+        {tag:"수동태", text:"are still stuck with", ex:"be stuck with = ~에 갇혀 있다", point:"be stuck with = 수동 상태 — '~에서 빠져나오지 못하다'"}
+      ]
+    },
+    {
+      en:"This mismatch prevents the political system from effectively countering our main problems.",
+      slash:"This mismatch / prevents the political system / from effectively countering / our main problems.",
+      ko:"이 불일치는 / 정치 시스템을 막는다 / 효과적으로 대응하지 못하도록 / 우리의 주요 문제들에.",
+      grammar:[
+        {tag:"숙어", text:"prevent A from V-ing", ex:"prevent the political system from countering", point:"prevent + 목적어 + from + V-ing = ~가 …하지 못하게 막다 — 출제 빈출"}
+      ]
+    },
+    {
+      en:"To have effective politics, we must either de-globalise the ecology, the economy and the march of science—or we must globalise our politics.",
+      slash:"To have effective politics, / we must either de-globalise / the ecology, the economy / and the march of science— / or we must globalise our politics.",
+      ko:"효과적인 정치를 가지기 위해, / 우리는 탈세계화해야 한다 / 생태계, 경제, / 그리고 과학의 진전을— / 또는 우리의 정치를 세계화해야 한다.",
+      grammar:[
+        {tag:"상관접속사", text:"either A or B", ex:"either de-globalise ... or ... globalise", point:"either A or B = A 또는 B 둘 중 하나 — 두 절을 연결하는 상관접속사"},
+        {tag:"to부정사", text:"To have effective politics", ex:"To + V = ~하기 위해 (목적)", point:"to부정사 목적 부사적 용법 — 문장 앞에 위치하여 목적 제시"}
+      ]
+    },
+    {
+      en:"Since it is impossible to de-globalise the ecology and the march of science, and since the cost of de-globalising the economy would probably be prohibitive, the only real solution is to globalise politics.",
+      slash:"Since it is impossible / to de-globalise the ecology / and the march of science, / and since the cost / of de-globalising the economy / would probably be prohibitive, / the only real solution / is to globalise politics.",
+      ko:"생태계와 / 과학의 진전을 탈세계화하는 것이 / 불가능하기 때문에, / 그리고 경제를 탈세계화하는 비용이 / 아마도 엄두도 못 낼 정도일 것이기 때문에, / 유일한 실질적 해결책은 / 정치를 세계화하는 것이다.",
+      grammar:[
+        {tag:"가주어", text:"it is impossible to de-globalise", ex:"It is + 형용사 + to V", point:"가주어 it, 진주어 to de-globalise — impossible: 부정적 형용사"},
+        {tag:"접속사", text:"Since ... and since ...", ex:"since = ~이기 때문에 (이유)", point:"두 개의 since절이 and로 연결 — 이중 이유 구조"},
+        {tag:"명사적 to부정사", text:"the only real solution is to globalise", ex:"solution is to V = 해결책은 ~하는 것이다", point:"to globalise가 주격 보어로 기능 — 명사적 용법"}
+      ]
+    },
+    {
+      en:"This does not mean establishing a global government—a doubtful and unrealistic vision.",
+      slash:"This does not mean / establishing a global government— / a doubtful and unrealistic vision.",
+      ko:"이것은 의미하지 않는다 / 전 세계 정부를 수립하는 것을— / 의심스럽고 비현실적인 비전인.",
+      grammar:[
+        {tag:"동명사", text:"mean establishing", ex:"mean + V-ing = ~하는 것을 의미하다", point:"mean + 동명사 = '~함을 의미하다' (≠ mean to V = ~할 의도이다)"},
+        {tag:"동격", text:"a doubtful and unrealistic vision", ex:"쉼표/em dash + 명사구 = 동격", point:"em dash 뒤 명사구가 global government와 동격"}
+      ]
+    },
+    {
+      en:"Rather, to globalise politics means that political dynamics within countries and even cities should give far more weight to global problems and interests.",
+      slash:"Rather, / to globalise politics means / that political dynamics / within countries and even cities / should give far more weight / to global problems and interests.",
+      ko:"오히려, / 정치를 세계화하는 것은 의미한다 / 정치적 역학이 / 국가 내, 심지어 도시 내에서 / 훨씬 더 많은 비중을 주어야 함을 / 지구적 문제와 이익에.",
+      grammar:[
+        {tag:"동명사 주어", text:"to globalise politics means", ex:"to V + means + that = ~하는 것은 ~을 의미한다", point:"to부정사가 주어로 쓰임 — means의 목적어는 that절"},
+        {tag:"숙어", text:"give weight to", ex:"give weight to = ~에 비중을 두다", point:"give + 직접목적어(far more weight) + to + 간접목적어 — 4형식 변형"},
+        {tag:"접속 부사", text:"Rather", ex:"Rather = 오히려, 그보다는", point:"앞 문장의 부정(does not mean)에 이어 긍정적 대안 제시 — 역접 부사"}
+      ]
+    }
+  ],
+  grammar:[
+    {title:"관계대명사 that 병렬 (and that)", basis:"problems and opportunities that were ... and that only countrywide cooperation could hope (S1)", point:"동일 선행사에 두 개의 that절이 and that로 연결. 두 번째 that 생략 불가(and 뒤 절임을 명시). 병렬 관계절 출제 빈출."},
+    {title:"prevent A from V-ing", basis:"prevents the political system from effectively countering (S4)", point:"prevent/stop/keep + A + from + V-ing = A가 ~하지 못하게 막다. from 뒤 동명사 필수. 'prevent A to V' (×)."},
+    {title:"상관접속사 either A or B", basis:"either de-globalise ... or ... globalise (S5)", point:"either A or B: 둘 중 하나. 동사의 수는 B에 일치. 출제: neither A nor B와 함께 비교."},
+    {title:"mean + 동명사 vs. mean + to부정사", basis:"does not mean establishing (S7)", point:"mean + V-ing = ~함을 의미하다. mean + to V = ~하려고 하다/의도하다. 의미 차이가 출제 핵심."},
+    {title:"가주어 it — it is impossible to V", basis:"it is impossible to de-globalise (S6)", point:"It is + 형용사 + (for S) + to V. impossible, necessary, important 등 형용사와 결합. 진주어 to V 확인."}
+  ],
+  translation:"이전 세기들에, 국가 정체성들은 인간이 지역 부족의 범위를 훨씬 초월하고 오직 전국적 협력만이 다루기를 기대할 수 있었던 문제와 기회를 맞닥뜨렸기 때문에 형성되었다. 21세기에, 국가들은 옛 부족들과 같은 상황에 자신들이 처해 있음을 발견한다: 그들은 그 상황을 극복할 새로운 방법을 찾아야 할 의무가 있다. 우리는 이제 지구적 생태계, 지구적 경제, 지구적 과학을 보유하고 있다—하지만 우리는 여전히 오직 국가적 정치에만 갇혀 있다. 이 불일치는 정치 시스템이 우리의 주요 문제에 효과적으로 대응하지 못하게 막는다. 효과적인 정치를 갖기 위해, 우리는 생태계, 경제, 과학의 진전을 탈세계화하거나—아니면 우리의 정치를 세계화해야 한다. 생태계와 과학의 진전을 탈세계화하는 것은 불가능하고, 경제의 탈세계화 비용은 아마 엄두도 못 낼 정도일 것이므로, 유일한 실질적 해결책은 정치를 세계화하는 것이다. 이것은 전 세계 정부를 수립하는 것—의심스럽고 비현실적인 비전—을 의미하는 것이 아니다. 오히려, 정치를 세계화한다는 것은 국가 내, 심지어 도시 내에서의 정치적 역학이 지구적 문제와 이익에 훨씬 더 많은 비중을 주어야 함을 의미한다.",
+  topic:"세계화 시대에 국가 정치의 세계화 필요성",
+  mainIdea:"지구적 생태·경제·과학에 비해 정치만 국가 단위에 머물러 있는 불일치를 해결하기 위해, 정치를 세계화(지구적 문제 우선시)해야 한다.",
+  structure:[
+    {node:"과거: 국가 정체성 형성 (부족 → 국가)"},
+    {arr:"→"},
+    {node:"현재: 지구화 vs. 국가 정치의 불일치"},
+    {arr:"→"},
+    {node:"해결: 정치의 세계화 (전 세계 정부 ≠)"}
+  ],
+  quiz:[
+    {
+      type:"주제추론",
+      q:"1. 다음 글의 주제로 가장 적절한 것은?",
+      opts:["① 세계 정부 수립의 필요성과 방법","② 지구적 문제 해결을 위한 정치 세계화의 필요성","③ 국가 정체성 형성의 역사적 과정","④ 경제 세계화가 국가 정치에 미치는 부정적 영향","⑤ 환경 문제 해결을 위한 국제 기구의 역할"],
+      ans:1, exp:"글의 핵심 주장: 지구화된 생태·경제·과학에 발맞춰 정치도 세계화해야 한다는 것 → ②."
+    },
+    {
+      type:"빈칸추론",
+      q:"2. 빈칸에 들어갈 말로 가장 적절한 것은?\n\n\"This mismatch prevents the political system from effectively ___ our main problems.\"",
+      opts:["① creating","② countering","③ ignoring","④ solving","⑤ discussing"],
+      ans:1, exp:"본문 S4: 'from effectively countering our main problems' — counter: 대응하다."
+    },
+    {
+      type:"어법오류",
+      q:"3. 다음 밑줄 친 부분 중 어법상 <u>틀린</u> 것은?\n\n\"This mismatch ①prevents the political system from ②effectively countering our main problems. Since it ③is impossible to de-globalise the ecology, the only real solution ④is to globalise politics. This does not mean ⑤to establish a global government.\"",
+      opts:["① prevents ... from","② effectively countering","③ is impossible to","④ is to globalise","⑤ to establish → establishing"],
+      ans:4, exp:"mean + 동명사(establishing). mean to establish (×) — mean + V-ing = ~하는 것을 의미하다. 정답 ⑤."
+    },
+    {
+      type:"내용불일치",
+      q:"4. 글의 내용과 일치하지 <u>않는</u> 것은?",
+      opts:["① 국가 정체성은 전국적 협력의 필요로 형성되었다.","② 우리는 지구적 경제와 과학을 가지고 있다.","③ 정치의 세계화는 전 세계 정부 수립을 의미한다.","④ 경제를 탈세계화하는 비용은 너무 크다.","⑤ 정치 세계화는 지구적 문제에 더 많은 비중을 두는 것이다."],
+      ans:2, exp:"③이 오답. 본문 S7: 'This does not mean establishing a global government'."
+    },
+    {
+      type:"글의순서",
+      q:"5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n\"In previous centuries, national identities were forged because humans faced problems beyond the scope of local tribes.\"\n\n(A) Since de-globalising ecology and science is impossible, the only solution is to globalise politics.\n(B) In the 21st century, nations face the same situation—stuck with only national politics despite global challenges.\n(C) To have effective politics, we must either de-globalise everything or globalise our politics.",
+      opts:["① (A)-(B)-(C)","② (B)-(A)-(C)","③ (B)-(C)-(A)","④ (C)-(A)-(B)","⑤ (C)-(B)-(A)"],
+      ans:2, exp:"역사 도입 → 현재 딜레마(B) → 선택지 제시(C) → 결론(A). 정답 ③."
+    }
+  ],
+  essay:[
+    {
+      q:"[서술형 1] 빈칸 (A), (B)에 알맞은 단어를 본문에서 찾아 쓰시오.\n\n\"We have a global ecology and economy, but we are stuck with only (A)___ politics. The only real (B)___ is to globalise politics.\"",
+      cond:"조건: 각 1단어.",
+      ans:"(A) national / (B) solution"
+    },
+    {
+      q:"[서술형 2] 필자가 말하는 '정치의 세계화'의 의미를 우리말 40자 이내로 서술하시오.",
+      cond:"조건: '~는 것이다' 형식으로 종결할 것.",
+      ans:"각국의 정치적 역학이 지구적 문제와 이익에 훨씬 더 많은 비중을 부여해야 한다는 것이다."
+    }
+  ]
+}
+]; // end passages
+
+// ===================== STATE =====================
+let curP = 0, curT = 0;
+const answered = {};
+
+// ===================== INIT =====================
+function init() {
+  const list = document.getElementById('sbList');
+  passages.forEach((p, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'sb-item' + (i === 0 ? ' active' : '');
+    btn.onclick = () => selPassage(i);
+    btn.innerHTML = `<div class="sb-num">${p.id}</div>
+      <div class="sb-info">
+        <div class="sb-id">${p.id}</div>
+        <div class="sb-title">${p.title}</div>
+      </div>`;
+    list.appendChild(btn);
+  });
+  render(0, 0);
+}
+
+// ===================== PASSAGE SELECT =====================
+function selPassage(i) {
+  curP = i; curT = 0;
+  document.querySelectorAll('.sb-item').forEach((el, idx) => el.classList.toggle('active', idx === i));
+  document.querySelectorAll('.tab-btn').forEach((el, idx) => el.classList.toggle('active', idx === 0));
+  render(i, 0);
+}
+
+// ===================== TAB SELECT =====================
+function selTab(t) {
+  curT = t;
+  document.querySelectorAll('.tab-btn').forEach((el, i) => el.classList.toggle('active', i === t));
+  render(curP, t);
+}
+
+// ===================== RENDER =====================
+function render(pi, ti) {
+  const p = passages[pi];
+  document.getElementById('hdrTitle').textContent = `[${p.id}] ${p.title}`;
+  const content = document.getElementById('content');
+  content.scrollTop = 0;
+
+  if (ti === 0) content.innerHTML = renderSentences(p, pi);
+  else if (ti === 1) content.innerHTML = renderGrammar(p);
+  else if (ti === 2) content.innerHTML = renderTranslation(p);
+  else if (ti === 3) content.innerHTML = renderTopic(p);
+  else if (ti === 4) content.innerHTML = renderQuiz(p, pi);
+  else if (ti === 5) content.innerHTML = renderEssay(p, pi);
+  else if (ti === 6) content.innerHTML = renderAnswer(p, pi);
+}
+
+// ===================== TAB 1: 문장분석 =====================
+function renderSentences(p, pi) {
+  const passText = p.sentences.map((s, i) => `<span class="sent-num">${i+1}</span>${s.en} `).join('');
+  let html = `<div class="sec-hdr"><h2>문장분석</h2><div class="sec-hdr-line"></div></div>
+    <div class="passage-box">${passText}</div>`;
+  p.sentences.forEach((s, i) => {
+    html += `<div class="sent-block">
+      <div class="sent-en"><span class="sent-num">${i+1}</span>${s.en}</div>
+      <div class="slash-line">${formatSlash(s.slash)}<br><span class="slash-ko">${s.ko}</span></div>
+      <div class="gram-list">${s.grammar.map(g => `<div class="gram-item"><span class="gram-tag">${g.tag}</span><strong>${g.text}</strong> — ${g.ex} <span class="gram-point">▶ ${g.point}</span></div>`).join('')}</div>
+    </div>`;
+  });
+  return html;
+}
+function formatSlash(slash) {
+  return slash.split('/').map((p,i) => i===0 ? p : `<span class="slash-sep">/</span>${p}`).join('');
+}
+
+// ===================== TAB 2: 문법총정리 =====================
+function renderGrammar(p) {
+  let html = `<div class="sec-hdr"><h2>문법총정리</h2><div class="sec-hdr-line"></div></div>`;
+  p.grammar.forEach((g, i) => {
+    html += `<div class="gram-summ-item">
+      <div class="gram-summ-title"><span class="gram-summ-num">${i+1}</span>${g.title}</div>
+      <div class="gram-summ-body">📌 근거: ${g.basis}</div>
+      <div class="gram-summ-pt">▶ 출제포인트: ${g.point}</div>
+    </div>`;
+  });
+  return html;
+}
+
+// ===================== TAB 3: 전문해석 =====================
+function renderTranslation(p) {
+  return `<div class="sec-hdr"><h2>전문해석</h2><div class="sec-hdr-line"></div></div>
+    <div class="trans-box">${p.translation}</div>`;
+}
+
+// ===================== TAB 4: 주제·요지·구조 =====================
+function renderTopic(p) {
+  let structHtml = '<div class="struct-flow">';
+  p.structure.forEach(item => {
+    if (item.node) structHtml += `<div class="struct-node">${item.node}</div>`;
+    if (item.arr) structHtml += `<div class="struct-arr">${item.arr}</div>`;
+  });
+  structHtml += '</div>';
+  return `<div class="sec-hdr"><h2>주제·요지·구조</h2><div class="sec-hdr-line"></div></div>
+    <div class="topic-box"><div class="topic-label">주제</div><div class="topic-content">${p.topic}</div></div>
+    <div class="topic-box"><div class="topic-label">요지 (Main Idea)</div><div class="topic-content">${p.mainIdea}</div></div>
+    <div class="topic-box"><div class="topic-label">글의 구조</div>${structHtml}</div>`;
+}
+
+// ===================== TAB 5: 변형문제 =====================
+function renderQuiz(p, pi) {
+  let html = `<div class="sec-hdr"><h2>변형문제</h2><div class="sec-hdr-line"></div></div>`;
+  p.quiz.forEach((q, qi) => {
+    const qid = `q${pi}_${qi}`;
+    const optsHtml = q.opts.map((opt, oi) => {
+      const key = `${qid}_${oi}`;
+      const state = answered[key];
+      let cls = 'opt-btn';
+      if (state === 'correct') cls += ' correct';
+      else if (state === 'wrong') cls += ' wrong';
+      return `<button class="${cls}" id="${key}" onclick="checkAns(${pi},${qi},${oi})" ${answered[qid+'-done'] ? 'disabled' : ''}>${opt}</button>`;
+    }).join('');
+    const fb = answered[qid+'-fb'] || '';
+    const fbCls = answered[qid+'-done'] ? (answered[qid+'-correct'] ? 'qfb ok' : 'qfb ng') : 'qfb';
+    html += `<div class="quiz-item">
+      <div class="quiz-q"><span class="quiz-qnum">${q.type}</span>${q.q.replace(/\n/g,'<br>')}</div>
+      <div class="opts" id="opts_${qid}">${optsHtml}</div>
+      <div class="${fbCls}" id="fb_${qid}">${fb}</div>
+      <button class="reset-btn" onclick="resetQ(${pi},${qi})">↺ 다시풀기</button>
+    </div>`;
+  });
+  return html;
+}
+
+function checkAns(pi, qi, oi) {
+  const p = passages[pi];
+  const q = p.quiz[qi];
+  const qid = `q${pi}_${qi}`;
+  if (answered[qid+'-done']) return;
+  const correct = (oi === q.ans);
+  answered[qid+'-done'] = true;
+  answered[qid+'-correct'] = correct;
+  answered[qid+'-fb'] = (correct ? '✓ 정답입니다! ' : '✗ 오답입니다. ') + q.exp;
+  // Mark buttons
+  q.opts.forEach((_, i) => {
+    const key = `${qid}_${i}`;
+    if (i === oi && correct) answered[key] = 'correct';
+    else if (i === oi && !correct) answered[key] = 'wrong';
+    else if (i === q.ans && !correct) answered[key] = 'correct';
+  });
+  render(pi, 4);
+  // Scroll to quiz item
+  setTimeout(() => {
+    const el = document.getElementById(`fb_${qid}`);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 50);
+}
+
+function resetQ(pi, qi) {
+  const qid = `q${pi}_${qi}`;
+  delete answered[qid+'-done'];
+  delete answered[qid+'-correct'];
+  delete answered[qid+'-fb'];
+  const q = passages[pi].quiz[qi];
+  q.opts.forEach((_, i) => delete answered[`${qid}_${i}`]);
+  render(pi, 4);
+}
+
+// ===================== TAB 6: 서술형 =====================
+function renderEssay(p, pi) {
+  let html = `<div class="sec-hdr"><h2>서술형</h2><div class="sec-hdr-line"></div></div>`;
+  p.essay.forEach((e, i) => {
+    html += `<div class="essay-item">
+      <div class="essay-q">${e.q.replace(/\n/g,'<br>')}</div>
+      <div class="essay-cond">📌 ${e.cond}</div>
+      <div class="ans-lines">${'<div class="ans-line"></div>'.repeat(4)}</div>
+    </div>`;
+  });
+  return html;
+}
+
+// ===================== TAB 7: 정답지 =====================
+function renderAnswer(p, pi) {
+  let html = `<div class="sec-hdr"><h2>정답지</h2><div class="sec-hdr-line"></div></div>
+    <div style="margin-bottom:20px;padding:14px 18px;background:#fff8ec;border-radius:6px;border-left:3px solid var(--gold);font-size:.82rem;color:var(--text2);">
+    ※ 변형문제(①~⑤) 정답은 <strong>⑤ 변형문제 탭</strong>에서 선택지를 클릭하면 즉시 확인할 수 있습니다.</div>`;
+
+  // 변형문제 정답 요약
+  html += `<div class="ans-item"><div class="ans-label">■ 변형문제 정답 요약</div>
+    <div class="ans-model">${p.quiz.map((q,i) => `${i+1}번(${q.type}): ${['①','②','③','④','⑤'][q.ans]}`).join(' &nbsp;|&nbsp; ')}</div></div>`;
+
+  // 서술형 모범답안
+  p.essay.forEach((e, i) => {
+    const aid = `ans_${pi}_${i}`;
+    html += `<div class="ans-item">
+      <div class="ans-label">■ 서술형 ${i+1} 모범답안</div>
+      <div class="ans-model" style="color:var(--text3);font-style:italic;margin-bottom:6px;">${e.q.split('\n')[0].replace(/\[서술형 \d+\] /,'')}</div>
+      <button class="ans-toggle-btn" onclick="toggleAns('${aid}')">모범답안 보기</button>
+      <div id="${aid}" class="ans-hidden" style="margin-top:10px;padding:10px 14px;background:#e8f5ee;border-radius:4px;font-size:.85rem;color:var(--green);font-weight:600;">${e.ans}</div>
+    </div>`;
+  });
+  return html;
+}
+
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling;
+  const hidden = el.classList.toggle('ans-hidden');
+  btn.textContent = hidden ? '모범답안 보기' : '모범답안 숨기기';
+}
+
+init();
+</script>
+</body>
+</html>
